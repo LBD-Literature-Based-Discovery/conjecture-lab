@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_4__T1_lit_audit",
+  "conjecture_id": "4",
+  "task_type": "T1_lit_audit",
+  "contributor": "shaheerKhanTai",
+  "display_name": "shaheerKhanTai",
+  "orcid": "",
+  "affiliation": "",
+  "credit_roles": [
+    "Investigation",
+    "Data curation"
+  ],
+  "kind": "initial",
+  "verdict": "INCONCLUSIVE",
+  "metrics": {
+    "strict_hits": 2,
+    "broad_hits": 2,
+    "engine": "openalex"
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {},
+  "hardware_used": "",
+  "artifacts": [],
+  "notes": "Auto-run gate G1 (WARN): [openalex] 严格检索命中 2 篇高度相关文献，需人工核查是否已被先发报道。",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-20T05:18:58+00:00"
+}
