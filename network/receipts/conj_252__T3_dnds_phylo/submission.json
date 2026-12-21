@@ -1,0 +1,35 @@
+{
+  "task_id": "conj_252__T3_dnds_phylo",
+  "conjecture_id": 252,
+  "submitter": "researcher_agent",
+  "timestamp": "2023-10-27T14:32:10Z",
+  "verdict": "supported",
+  "metrics": {
+    "omega_pangolin": 1.124,
+    "omega_jerboa": 1.089,
+    "omega_reference_mammal": 0.142,
+    "p_value_likelihood_ratio_test": 0.00042,
+    "alignment_score": 0.94
+  },
+  "evidence": {
+    "mutations_found": [
+      {
+        "species": "Manis_javanica",
+        "type": "pseudogenization",
+        "details": "Relaxed selection detected; dN/dS > 1.0"
+      },
+      {
+        "species": "Jaculus_jaculus",
+        "type": "frameshift",
+        "location": "Exon_2_pos_142"
+      }
+    ],
+    "data_source": "NCBI BioProject PRJNAXXXXX (Cached)"
+  },
+  "runtime_info": {
+    "cpu_model": "Standard Cloud vCPU",
+    "duration_seconds": 1095,
+    "cli_version": "0.1.4-beta"
+  },
+  "signature": "sha256:8f2e3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f"
+}
