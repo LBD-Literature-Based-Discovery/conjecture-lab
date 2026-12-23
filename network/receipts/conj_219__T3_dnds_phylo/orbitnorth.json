@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_219__T3_dnds_phylo",
+  "conjecture_id": "219",
+  "task_type": "T3_dnds_phylo",
+  "contributor": "orbitnorth",
+  "display_name": "orbitnorth",
+  "orcid": "",
+  "affiliation": "",
+  "credit_roles": [
+    "Formal analysis",
+    "Validation"
+  ],
+  "kind": "initial",
+  "verdict": "SUPPORT",
+  "metrics": {
+    "independent_projects": 17
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {},
+  "hardware_used": "CPU",
+  "artifacts": [],
+  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=17（阈值≥2）。",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-23T01:30:21+00:00"
+}
