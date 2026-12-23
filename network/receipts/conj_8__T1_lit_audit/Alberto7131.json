@@ -5,7 +5,7 @@
   "task_type": "T1_lit_audit",
   "contributor": "Alberto7131",
   "display_name": "Alberto7131",
-  "orcid": "0000-0002-1825-0097",
+  "orcid": "",
   "affiliation": "",
   "credit_roles": [
     "Investigation",
@@ -21,10 +21,13 @@
   "tool_versions": {
     "conjecture_lab": "0.5.0"
   },
-  "parameters": {},
+  "parameters": {
+    "strict_query": "Recombination Lamprey antibody-producing heterozygosity",
+    "broad_query": "Recombination OR Lamprey OR antibody-producing"
+  },
   "hardware_used": "",
   "artifacts": [],
-  "notes": "Auto-run gate G1 (FAIL): [openalex] 严格检索命中 49 篇文献，建议缩小关键术语并排除已知结论重复。",
+  "notes": "Auto-run gate G1 (FAIL -> REFUTE) for Conjecture #8 (Lamprey antibody-producing cells may routinely lose heterozygosity from the antibody gene VLRB to the telomere). OpenAlex strict_query=\"Recombination Lamprey antibody-producing heterozygosity\" and broad_query=\"Recombination OR Lamprey OR antibody-producing\" each returned 49 hits (broad recombination/immunity matches rather than VLRB telomeric LOH specifically, suggesting narrower query terms for VLRB LOH). Representative OpenAlex hits from audit_conj_8_20261221_184144: W2907878356 (2019) \"Guidelines for DNA recombination and repair studies: Cellular assays of DNA repair pathways\" (Microbial Cell, doi:10.15698/mic2019.01.664); W2771592132 (2017) \"Recombination Is Responsible for the Increased Recovery of Drug-Resistant Mutants with Hypermutated Genomes in Resting Yeast Diploids Expressing APOBEC Deaminases\" (Frontiers in Genetics, doi:10.3389/fgene.2017.00202); W7135225954 (2026) \"Structural insights into antibody responses against influenza A virus in its natural reservoir\" (bioRxiv (Cold Spring Harbor Laboratory), doi:10.64898/2026.03.11.711171); W1992569590 (2013) \"Genome-Wide Mutation Avalanches Induced in Diploid Yeast Cells by a Base Analog or an APOBEC Deaminase\" (PLoS Genetics, doi:10.1371/journal.pgen.1003736); W2127832131 (2010) \"Genetic Diversity of the Allodeterminant alr2 in Hydractinia symbiolongicarpus\" (Molecular Biology and Evolution, doi:10.1093/molbev/msq282).",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
