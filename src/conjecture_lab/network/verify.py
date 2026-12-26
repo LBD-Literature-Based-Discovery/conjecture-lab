@@ -19,7 +19,7 @@ class VerifyResult:
     contributor: str = ""
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
-    relation: str = "initial"  # initial | consistent_replication | conflict | dispute | duplicate
+    relation: str = "initial"  # initial | consistent_replication | conflict | dispute | skipped_unscored | duplicate
     receipt: Receipt | None = None
 
 
@@ -31,12 +31,17 @@ def is_empty_skip_receipt(rec: Receipt) -> bool:
     if "(SKIP)" in notes_up or "GATE G" in notes_up and "SKIP:" in notes_up:
         return True
     if rec.task_type == "T3_dnds_phylo":
-        indep = int(rec.metrics.get("independent_projects") or 0)
+        indep = rec.metrics.get("independent_projects") or 0
         has_dnds = rec.metrics.get("dN_dS") is not None
         has_species = rec.metrics.get("species_count") is not None
         if indep == 0 and not has_dnds and not has_species:
             return True
     return False
+
+
+def is_reference_receipt(rec: Receipt) -> bool:
+    """Only informative, non-dispute receipts can anchor a replication."""
+    return rec.kind != "dispute" and not is_empty_skip_receipt(rec)
 
 
 def compare_receipts(ref: Receipt, cand: Receipt) -> tuple[bool, list[str]]:
@@ -136,13 +141,16 @@ def verify_receipt_file(
         p
         for p in (prior_receipts_for_task or [])
         if p.task_id == rec.task_id and p.contributor.lower() != rec.contributor.lower()
+        and is_reference_receipt(p)
     ]
     if rec.kind == "dispute":
         if not rec.notes.strip():
             res.errors.append("Dispute receipts must include detailed `notes` explaining the falsification.")
         res.relation = "dispute"
+    elif is_empty_skip_receipt(rec):
+        res.relation = "skipped_unscored"
     elif priors:
-        first = sorted(priors, key=lambda p: p.created_at)[0]
+        first = sorted(priors, key=lambda p: (p.created_at, p.contributor.lower()))[0]
         consistent, diffs = compare_receipts(first, rec)
         if consistent:
             res.relation = "consistent_replication"

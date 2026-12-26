@@ -25,7 +25,7 @@ from .. import __version__
 from ..models import utc_now
 from .registry import load_registry, save_registry
 from .schema import TASK_SPECS, Receipt
-from .verify import compare_receipts, is_empty_skip_receipt, load_all_receipts
+from .verify import compare_receipts, is_empty_skip_receipt, is_reference_receipt, load_all_receipts
 
 COAUTHOR_MIN_POINTS = 50.0
 
@@ -131,7 +131,7 @@ def rebuild_ledger(
             continue
 
         base_pts = float(TASK_SPECS[t.task_type]["points"])
-        non_dispute = [r for r in recs if r.kind != "dispute"]
+        non_dispute = [r for r in recs if is_reference_receipt(r)]
         ref: Receipt | None = non_dispute[0] if non_dispute else None
         consistent_reps = 0
         has_conflict = False
@@ -143,7 +143,6 @@ def rebuild_ledger(
             slot["credit_roles"].update(roles)
             slot["sections"].add(t.section)
             slot["conjectures"].add(t.conjecture_id)
-            slot["conjecture_task_types"][t.conjecture_id].add(t.task_type)
             slot["tasks_total"] += 1
 
             award_kind = "initial"
@@ -189,6 +188,9 @@ def rebuild_ledger(
             else:
                 mult = 1.0
 
+            # A zero-signal receipt or unresolved/conflicting dispute is not a completed task.
+            if award_kind in {"initial", "replication", "dispute_won"}:
+                slot["conjecture_task_types"][t.conjecture_id].add(t.task_type)
             earned = round(base_pts * mult, 2)
             slot["points"] = round(slot["points"] + earned, 2)
             recent_events.append(

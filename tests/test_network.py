@@ -181,3 +181,71 @@ def test_skip_inconclusive_receipt_awards_zero_points(tmp_path: Path):
     assert by_h["skipper"]["points"] == 0.0
     events = [e for e in ledger["recent_events"] if e["contributor"] == "skipper"]
     assert events and events[0]["award_kind"] == "skipped_unscored"
+
+
+def test_uninformative_receipt_does_not_anchor_replication(tmp_path: Path):
+    _, net = _setup_net(tmp_path)
+    task = "conj_4__T3_dnds_phylo"
+    pack_receipt(net, task, "first-skip", verdict="INCONCLUSIVE",
+                 metrics={"independent_projects": 0}, notes="Gate G3 (SKIP)")
+    alone = rebuild_ledger(net, tmp_path, write_files=True)
+    # Preserve existing receipt/task-state history: a skip submission is logged.
+    assert alone["stats"]["submitted"] == 1
+    assert alone["stats"]["verified"] == 0
+
+    _, r = pack_receipt(net, task, "first-evidence", verdict="SUPPORT",
+                        metrics={"independent_projects": 3})
+    assert r.kind == "initial"
+    v = verify_all_receipts(net)
+    evidence = next(x for x in v["results"] if x["contributor"] == "first-evidence")
+    assert evidence["relation"] == "initial"
+    ledger = rebuild_ledger(net, tmp_path, write_files=True)
+    row = next(x for x in ledger["leaderboard"] if x["handle"] == "first-evidence")
+    assert row["points"] == 15
+    assert ledger["stats"]["verified"] == 0
+    assert ledger["stats"]["submitted"] == 1
+
+
+def test_unresolved_disputes_do_not_complete_conjecture(tmp_path: Path):
+    _, net = _setup_net(tmp_path)
+    attachment = tmp_path / "synthetic.txt"
+    attachment.write_text("synthetic test fixture, not a scientific artifact")
+    metrics = {
+        "T1_lit_audit": {"strict_hits": 1},
+        "T2_sra_contam": {"max_gc_zscore": 0.0},
+        "T3_dnds_phylo": {"independent_projects": 2},
+        "T4_boltz2_fold": {"iptm": 0.5, "plddt": 80},
+        "T5_via_decoy": {"z_fwd": 5.0, "z_rev_pair": 1.0, "delta_z_pair": 4.0},
+        "T6_ala_md": {"ddg": 1.0},
+    }
+    for task_type, vals in metrics.items():
+        pack_receipt(net, f"conj_4__{task_type}", "observer",
+                     kind="dispute", verdict="INCONCLUSIVE", metrics=vals,
+                     artifact_paths=[attachment], notes="Synthetic unresolved case")
+    ledger = rebuild_ledger(net, tmp_path, write_files=False)
+    row = next(x for x in ledger["leaderboard"] if x["handle"] == "observer")
+    assert row["points"] == 0
+    assert row["full_conjectures_completed"] == 0
+    assert row["tier_rank"] == 1
+
+
+def test_pending_dispute_not_reference_for_initial_or_replication(tmp_path: Path):
+    _, net = _setup_net(tmp_path)
+    tid = "conj_4__T1_lit_audit"
+    pack_receipt(net, tid, "reviewer", kind="dispute", verdict="REFUTE",
+                 metrics={"strict_hits": 1}, notes="Pending synthetic dispute")
+    _, evidence = pack_receipt(net, tid, "initial-author", verdict="SUPPORT",
+                              metrics={"strict_hits": 2})
+    assert evidence.kind == "initial"
+    _, replica = pack_receipt(net, tid, "replica", verdict="SUPPORT",
+                             metrics={"strict_hits": 2})
+    assert replica.kind == "replication"
+    verify = verify_all_receipts(net)
+    relations = {r["contributor"]: r["relation"] for r in verify["results"]}
+    assert relations == {"reviewer": "dispute", "initial-author": "initial",
+                         "replica": "consistent_replication"}
+    ledger = rebuild_ledger(net, tmp_path, write_files=False)
+    awards = {r["handle"]: r["points"] for r in ledger["leaderboard"]}
+    assert awards["reviewer"] == 0
+    assert awards["initial-author"] == 5
+    assert awards["replica"] == 4

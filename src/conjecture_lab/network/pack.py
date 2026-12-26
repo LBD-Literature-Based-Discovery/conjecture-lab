@@ -13,7 +13,7 @@ from typing import Any, Literal
 from .. import __version__
 from .registry import load_registry
 from .schema import TASK_SPECS, ArtifactRef, Receipt, TaskType
-from .verify import load_all_receipts, verify_receipt_file
+from .verify import is_reference_receipt, load_all_receipts, verify_receipt_file
 
 
 def sha256_file(path: Path) -> str:
@@ -138,7 +138,9 @@ def pack_receipt(
     if eff_kind is None:
         existing_dir = network_dir / "receipts" / task_id
         others = (
-            [p for p in existing_dir.glob("*.json") if p.stem.lower() != handle.lower()]
+            [p for p in existing_dir.glob("*.json")
+             if p.stem.lower() != handle.lower()
+             and is_reference_receipt(Receipt.model_validate_json(p.read_text(encoding="utf-8")))]
             if existing_dir.exists()
             else []
         )
