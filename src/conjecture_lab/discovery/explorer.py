@@ -40,6 +40,12 @@ def _heuristic_lead(cand: AnomalyCandidate, run_id: str, profile_name: str) -> L
             f"序列一致性仅 {f.get('identity')}%，但 VIA-align z={f.get('z')}、score+z={f.get('score_plus_z')}、"
             f"覆盖度 {f.get('cover')}%，可能为跨界或高度分化的同源功能域。"
         )
+    elif cand.mode == "lightcurve_jsonl":
+        atype = "periodic_photometric_dip"
+        title = f"Periodic photometric dip candidate: {cand.candidate_id}"
+        hyp = (f"Candidate periodicity {f['period_days']:.5f} d, depth {f['depth_fraction']:.4g}, "
+               f"observed events {f['observed_events']}. Not confirmation; check known catalog, "
+               "period aliases, eclipsing binaries, independent sectors, variability and instrument artifacts.")
     else:
         atype = "multivariate_outlier"
         title = f"多维统计离群样本：{cand.candidate_id}"

@@ -267,6 +267,9 @@ def run_prescreen(input_path: Path, profile: dict[str, Any]) -> list[AnomalyCand
         return prescreen_fasta_windows(input_path, params)
     if mode == "via_align_tsv":
         return prescreen_via_align_tsv(input_path, params)
+    if mode == "lightcurve_jsonl":
+        from .lightcurve import screen_lightcurves
+        return screen_lightcurves(input_path, params)
     if mode == "tabular_jsonl":
         return prescreen_tabular(input_path, params)
     raise ValueError(f"Unsupported prescreen mode: {mode}")

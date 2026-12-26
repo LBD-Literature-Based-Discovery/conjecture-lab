@@ -75,7 +75,11 @@ def investigate_lead(
         card["missing_evidence"] = llm_res.get("missing_evidence") or []
     else:
         card["supporting_points"] = [f"Layer-0 异常分={lead.initial_score}"]
-        card["missing_evidence"] = ["跨独立 BioProject 同源复现", "Boltz-2 / VIA-align 独立结构验证"]
+        if candidate and candidate.mode == "lightcurve_jsonl":
+            card["missing_evidence"] = ["Known-object catalog comparison", "Independent sector/observation",
+                                        "Instrumental and stellar variability checks", "Period-alias checks"]
+        else:
+            card["missing_evidence"] = ["跨独立 BioProject 同源复现", "Boltz-2 / VIA-align 独立结构验证"]
 
     lead.evidence_card = card
     lead.status = LeadStatus.ENRICHED

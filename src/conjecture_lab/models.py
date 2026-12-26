@@ -135,7 +135,7 @@ class AuditReport(BaseModel):
 class AnomalyCandidate(BaseModel):
     candidate_id: str
     source: str
-    mode: Literal["fasta_window", "via_align_tsv", "tabular_jsonl"]
+    mode: Literal["fasta_window", "via_align_tsv", "tabular_jsonl", "lightcurve_jsonl"]
     score: float
     coords: str = ""
     features: dict[str, Any] = Field(default_factory=dict)

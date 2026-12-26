@@ -1,0 +1,20 @@
+name: tess_periodic_dips
+domain: astronomy
+mode: lightcurve_jsonl
+description: "CPU phase-binned periodic-dip screening on irregularly sampled, quality-filtered relative photometry."
+prescreen:
+  top_k: 50
+  min_period_days: 1.0
+  max_period_days: 12.0
+  phase_bins: 128
+  duration_bins: [1, 2, 3, 4, 5, 6]
+  min_events: 3
+  min_points_per_event: 2
+  min_score: 10
+  max_trials: 20000
+explorer:
+  focus_prompt: |
+    Analyze a periodic-dip screening candidate. This is an uncalibrated ranking score,
+    not a statistical significance, discovery, or confirmation of a planet.
+    Check aliases, eclipsing binaries, stellar variability, data gaps and instrumental artifacts.
+    Recommend independent observation and known-catalog checks; distinguish a known-object rediscovery.
