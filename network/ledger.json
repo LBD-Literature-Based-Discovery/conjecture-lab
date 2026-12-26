@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T04:26:01+00:00",
+  "updated_at": "2026-12-26T09:28:40+00:00",
   "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
   "consortium": "The LBD Conjecture-Lab Consortium",
   "stats": {
@@ -193,9 +193,9 @@
     },
     {
       "handle": "2018cx",
-      "display_name": "2018cx",
+      "display_name": "Xiao Cui",
       "orcid": "",
-      "affiliation": "",
+      "affiliation": "University of Science and Technology of China (USTC)",
       "points": 60.0,
       "tier": "Tier 2 · Co-Author",
       "tier_rank": 2,
@@ -206,7 +206,8 @@
       "full_conjectures_completed": 0,
       "credit_roles": [
         "Methodology",
-        "Software"
+        "Software",
+        "Validation"
       ],
       "sections": [],
       "conjecture_count": 0

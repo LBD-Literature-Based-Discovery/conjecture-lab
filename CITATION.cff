@@ -8,7 +8,9 @@ repository-code: "https://github.com/LBD-Literature-Based-Discovery/conjecture-l
 authors:
   - alias: "liubendou"
   - alias: "orbitnorth"
-  - alias: "2018cx"
+  - family-names: "Cui"
+    given-names: "Xiao"
+    affiliation: "University of Science and Technology of China (USTC)"
   - name: "The LBD Conjecture-Lab Consortium"
 keywords:
   - ai4science
