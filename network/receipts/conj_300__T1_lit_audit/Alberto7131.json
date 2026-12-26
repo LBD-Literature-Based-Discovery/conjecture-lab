@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_300__T1_lit_audit",
+  "conjecture_id": "300",
+  "task_type": "T1_lit_audit",
+  "contributor": "Alberto7131",
+  "display_name": "Alberto7131",
+  "orcid": "",
+  "affiliation": "",
+  "credit_roles": [
+    "Investigation",
+    "Data curation"
+  ],
+  "kind": "initial",
+  "verdict": "REFUTE",
+  "metrics": {
+    "strict_hits": 3013,
+    "broad_hits": 3013,
+    "engine": "openalex"
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {},
+  "hardware_used": "",
+  "artifacts": [],
+  "notes": "Auto-run gate G1 (FAIL): [openalex] 严格检索命中 3013 篇文献，建议缩小关键术语并排除已知结论重复。",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-26T15:18:16+00:00"
+}
