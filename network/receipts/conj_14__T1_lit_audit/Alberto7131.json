@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_14__T1_lit_audit",
+  "conjecture_id": "14",
+  "task_type": "T1_lit_audit",
+  "contributor": "Alberto7131",
+  "display_name": "Alberto7131",
+  "orcid": "",
+  "affiliation": "",
+  "credit_roles": [
+    "Investigation",
+    "Data curation"
+  ],
+  "kind": "initial",
+  "verdict": "SUPPORT",
+  "metrics": {
+    "strict_hits": 0,
+    "broad_hits": 15,
+    "engine": "openalex"
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {},
+  "hardware_used": "",
+  "artifacts": [],
+  "notes": "Auto-run gate G1 (PASS): [openalex] 严格检索命中 0 篇文献，新颖度信号强（宽泛命中 15 篇）。",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-26T15:18:27+00:00"
+}
