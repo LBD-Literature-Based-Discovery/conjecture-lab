@@ -35,7 +35,7 @@ from .mcp_server import (
 from .models import AuditInput, LeadStatus
 from .network.ledger import rebuild_ledger
 from .network.pack import detect_github_user, pack_receipt, submit_receipt_pr
-from .network.registry import generate_registry, load_registry, pick_next_tasks
+from .network.registry import RegistryRefreshError, generate_registry, load_registry, pick_next_tasks
 from .network.runner import auto_run_task, claim_task_issue
 from .network.schema import TASK_SPECS
 from .network.verify import load_all_receipts, verify_all_receipts, verify_receipt_file
@@ -731,6 +731,13 @@ def net_init(
     """从本地 DuckDB 目录生成 network/registry.jsonl（270×6=1,620 微任务）与治理文件。"""
     cfg = load_config()
     net_dir = cfg.root / "network"
+    # Validate and generate the registry before touching governance or ledger files.
+    try:
+        with LabDB(cfg.paths.db) as db:
+            tasks, reg_path = generate_registry(cfg, db, keep_existing_status=not reset_status)
+    except RegistryRefreshError as exc:
+        console.print(f"[red]{escape(str(exc))}[/red]")
+        raise typer.Exit(code=1) from exc
     net_dir.mkdir(parents=True, exist_ok=True)
     (net_dir / "receipts").mkdir(exist_ok=True)
     for fname, default in (
@@ -746,8 +753,6 @@ def net_init(
     if not keep.exists():
         keep.write_text("", encoding="utf-8")
 
-    with LabDB(cfg.paths.db) as db:
-        tasks, reg_path = generate_registry(cfg, db, keep_existing_status=not reset_status)
     ledger = rebuild_ledger(
         net_dir,
         cfg.root,

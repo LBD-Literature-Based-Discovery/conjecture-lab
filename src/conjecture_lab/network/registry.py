@@ -42,6 +42,10 @@ def save_registry(tasks: list[MicroTask], path: Path) -> Path:
     return path
 
 
+class RegistryRefreshError(ValueError):
+    """The local catalog cannot safely regenerate the existing registry."""
+
+
 def generate_registry(
     cfg: AppConfig,
     db: LabDB,
@@ -49,7 +53,26 @@ def generate_registry(
     keep_existing_status: bool = True,
 ) -> tuple[list[MicroTask], Path]:
     target = out_path or (cfg.root / "network" / "registry.jsonl")
-    existing = {t.task_id: t for t in load_registry(target)} if keep_existing_status else {}
+    # Always check the existing task identities, including when status reset is
+    # requested. Resetting status is not permission to erase task history.
+    previous = load_registry(target)
+    records = db.query_conjectures(limit=2000)
+    if not records:
+        raise RegistryRefreshError(
+            "Local catalog is empty; run `conjecture-lab catalog sync` before `net init`."
+        )
+    expected = {f"conj_{rec.id}__{ttype}" for rec in records for ttype in TASK_SPECS}
+    # Protect receipts even if a checkout has lost its registry file.
+    receipt_ids = {p.parent.name for p in (target.parent / "receipts").glob("*/*.json")}
+    missing = ({t.task_id for t in previous} | receipt_ids) - expected
+    if missing:
+        examples = ", ".join(sorted(missing)[:3])
+        raise RegistryRefreshError(
+            f"Local catalog would omit {len(missing)} existing task(s) ({examples}); "
+            "refresh the full catalog with `conjecture-lab catalog sync`. "
+            "The registry has not been changed."
+        )
+    existing = {t.task_id: t for t in previous} if keep_existing_status else {}
 
     graph = build_resonance_graph(cfg, db, top_edges=220, min_score=0.22)
     meta_by_id: dict[str, str] = {}
@@ -61,8 +84,6 @@ def generate_registry(
     meta_ids = set(meta_by_id.keys())
     opp = build_opportunity_map(cfg, db, meta_member_ids=meta_ids)
     opp_by_id = {e["id"]: e for e in opp["entries"]}
-    records = db.query_conjectures(limit=2000)
-
     tasks: list[MicroTask] = []
     for rec in records:
         oe = opp_by_id.get(rec.id) or {}
