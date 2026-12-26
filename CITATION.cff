@@ -8,6 +8,7 @@ repository-code: "https://github.com/LBD-Literature-Based-Discovery/conjecture-l
 authors:
   - alias: "liubendou"
   - alias: "orbitnorth"
+  - alias: "2018cx"
   - name: "The LBD Conjecture-Lab Consortium"
 keywords:
   - ai4science

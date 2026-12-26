@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "contributor": "2018cx",
+    "points": 20,
+    "role": "Software",
+    "reason": "PR #23: Align replication evidence states and add receipt provenance inventory"
+  },
+  {
+    "contributor": "2018cx",
+    "points": 20,
+    "role": "Software",
+    "reason": "PR #24: Prevent incomplete catalog refreshes from erasing task and contributor history"
+  },
+  {
+    "contributor": "2018cx",
+    "points": 20,
+    "role": "Methodology",
+    "reason": "PR #25: Add CPU TESS periodic-dip discovery profile with reproducible public-data controls"
+  }
+]

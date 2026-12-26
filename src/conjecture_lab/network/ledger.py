@@ -226,6 +226,12 @@ def rebuild_ledger(
         slot["points"] = round(slot["points"] + pts, 2)
         if b.get("role"):
             slot["credit_roles"].add(str(b["role"]))
+        if b.get("display_name"):
+            slot["display_name"] = str(b["display_name"]).strip()
+        if b.get("orcid"):
+            slot["orcid"] = str(b["orcid"]).strip()
+        if b.get("affiliation"):
+            slot["affiliation"] = str(b["affiliation"]).strip()
 
     # Finalize tiers & serialize leaderboard
     leaderboard: list[dict[str, Any]] = []

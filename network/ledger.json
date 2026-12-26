@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T13:41:26+00:00",
+  "updated_at": "2026-12-26T04:25:17+00:00",
   "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
   "consortium": "The LBD Conjecture-Lab Consortium",
   "stats": {
@@ -10,8 +10,8 @@
     "verified": 0,
     "disputed": 0,
     "total_receipts": 15,
-    "total_contributors": 3,
-    "coauthors_count": 2,
+    "total_contributors": 4,
+    "coauthors_count": 3,
     "completion_pct": 0.0,
     "by_type": {
       "T1_lit_audit": {
@@ -190,6 +190,26 @@
         "splicing"
       ],
       "conjecture_count": 8
+    },
+    {
+      "handle": "2018cx",
+      "display_name": "2018cx",
+      "orcid": "",
+      "affiliation": "",
+      "points": 60.0,
+      "tier": "Tier 2 · Co-Author",
+      "tier_rank": 2,
+      "tasks_total": 0,
+      "initial_count": 0,
+      "replication_count": 0,
+      "dispute_won_count": 0,
+      "full_conjectures_completed": 0,
+      "credit_roles": [
+        "Methodology",
+        "Software"
+      ],
+      "sections": [],
+      "conjecture_count": 0
     },
     {
       "handle": "Alberto7131",

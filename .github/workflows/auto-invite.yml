@@ -1,15 +1,32 @@
 name: Auto-Invite to LBD Organization
 
 on:
-  # 1. Trigger automatically when a contributor's PR is merged (never checks out untrusted PR code!)
-  pull_request_target:
-    types: [closed]
+  # 1. Trigger automatically when a merged PR lands on main (avoids fork pull_request_target blocks)
+  push:
+    branches: [main]
   # 2. Trigger when someone opens a [Join] issue or gets the `approved` label
   issues:
     types: [opened, labeled]
   # 3. Trigger when a steward comments `/invite` on a [Join] issue
   issue_comment:
     types: [created]
+  # 4. Manual steward trigger for backfilling org invites
+  workflow_dispatch:
+    inputs:
+      username:
+        description: "GitHub username to invite (without @)"
+        required: true
+        type: string
+      pr_number:
+        description: "Optional PR/Issue number to post a welcome comment on"
+        required: false
+        type: string
+        default: ""
+      reason:
+        description: "Reason recorded in welcome message"
+        required: false
+        type: string
+        default: "merged Pull Request (steward backfill)"
 
 permissions:
   issues: write
@@ -58,13 +75,45 @@ jobs:
               }
             };
 
-            if (ev === 'pull_request_target') {
-              const pr = context.payload.pull_request;
-              if (!pr || !pr.merged || !pr.user) return;
-              targetUser = pr.user.login;
-              userType = pr.user.type || 'User';
-              threadNumber = pr.number;
+            const fs = require('fs');
+            const writeSummary = (line) => {
+              core.info(line);
+              if (process.env.GITHUB_STEP_SUMMARY) {
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line}\n`);
+              }
+            };
+
+            if (ev === 'push') {
+              if (context.actor === 'github-actions[bot]') {
+                writeSummary('Skipping automated github-actions[bot] push.');
+                return;
+              }
+              const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                commit_sha: context.sha
+              });
+              const mergedPr = (prs || []).find(p => p && p.merged_at && p.user && (p.user.type || 'User') === 'User' && !p.user.login.endsWith('[bot]'));
+              if (!mergedPr) {
+                writeSummary(`No merged human PR associated with commit ${context.sha.slice(0, 7)}; skipping.`);
+                return;
+              }
+              targetUser = mergedPr.user.login;
+              userType = mergedPr.user.type || 'User';
+              threadNumber = mergedPr.number;
               reason = 'merged Pull Request';
+              bypassAge = true;
+            } else if (ev === 'workflow_dispatch') {
+              if (!await isSteward(context.actor)) {
+                core.setFailed(`Ignoring workflow_dispatch from non-steward @${context.actor}`);
+                return;
+              }
+              const inp = context.payload.inputs || {};
+              targetUser = String(inp.username || '').trim().replace(/^@/, '');
+              userType = 'User';
+              const parsedNum = parseInt(String(inp.pr_number || '').trim(), 10);
+              threadNumber = Number.isFinite(parsedNum) && parsedNum > 0 ? parsedNum : null;
+              reason = String(inp.reason || 'merged Pull Request (steward backfill)').trim();
               bypassAge = true;
             } else if (ev === 'issues') {
               const issue = context.payload.issue;
@@ -125,8 +174,10 @@ jobs:
             }
 
             if (!inviteToken) {
-              core.warning('ORG_INVITE_TOKEN secret is not configured; cannot dispatch org invite.');
-              if (ev !== 'pull_request_target' && threadNumber) {
+              const msg = `ORG_INVITE_TOKEN secret is not configured; cannot dispatch org invite for @${targetUser}.`;
+              core.warning(msg);
+              writeSummary(`⚠️ ${msg}`);
+              if (ev !== 'push' && threadNumber) {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -162,8 +213,8 @@ jobs:
             // Check if already a member or has a pending invite
             const mem = await ghApi('GET', `/orgs/${encOrg}/memberships/${encUser}`);
             if (mem.ok) {
-              core.info(`@${targetUser} already has org membership state: ${mem.data.state}`);
-              if (ev !== 'pull_request_target' && threadNumber) {
+              writeSummary(`✅ @${targetUser} already has org membership state: ${mem.data.state}`);
+              if (ev !== 'push' && ev !== 'workflow_dispatch' && threadNumber) {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -201,20 +252,23 @@ jobs:
             if (!inv.ok) {
               throw new Error(`Failed to invite @${targetUser} (HTTP ${inv.status}): ${inv.text}`);
             }
+            writeSummary(`🎉 Sent @${org} org invite (role: member) to @${targetUser} (${reason}).`);
 
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: threadNumber,
-              body: [
-                `🎉 Welcome to **LBD Research (@${org})**, @${targetUser}!`,
-                '',
-                `An official GitHub organization invitation (role: \`member\`, triggered by: *${reason}*) has just been sent to your account.`,
-                `👉 **Please accept it here**: https://github.com/${org} (or via the GitHub email notification).`,
-                '',
-                'Once accepted, you can also make your membership **Public** on your profile at the People tab!'
-              ].join('\n')
-            });
+            if (threadNumber) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: threadNumber,
+                body: [
+                  `🎉 Welcome to **LBD Research (@${org})**, @${targetUser}!`,
+                  '',
+                  `An official GitHub organization invitation (role: \`member\`, triggered by: *${reason}*) has just been sent to your account.`,
+                  `👉 **Please accept it here**: https://github.com/${org} (or via the GitHub email notification).`,
+                  '',
+                  'Once accepted, you can also make your membership **Public** on your profile at the People tab!'
+                ].join('\n')
+              });
+            }
 
             if (shouldClose && threadNumber) {
               await github.rest.issues.update({
