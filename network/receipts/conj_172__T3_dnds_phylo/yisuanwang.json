@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_172__T3_dnds_phylo",
+  "conjecture_id": "172",
+  "task_type": "T3_dnds_phylo",
+  "contributor": "yisuanwang",
+  "display_name": "Junhao Chen",
+  "orcid": "",
+  "affiliation": "SIGS, Tsinghua University",
+  "credit_roles": [
+    "Formal analysis",
+    "Validation"
+  ],
+  "kind": "initial",
+  "verdict": "SUPPORT",
+  "metrics": {
+    "independent_projects": 8
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {},
+  "hardware_used": "Apple Silicon CPU",
+  "artifacts": [],
+  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=8（阈值≥2）。",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-28T09:02:25+00:00"
+}
