@@ -11,6 +11,8 @@ authors:
   - family-names: "Cui"
     given-names: "Xiao"
     affiliation: "University of Science and Technology of China (USTC)"
+  - alias: "AnasBedr"
+    affiliation: "UTRGV"
   - name: "The LBD Conjecture-Lab Consortium"
 keywords:
   - ai4science

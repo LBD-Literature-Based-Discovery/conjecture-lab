@@ -105,7 +105,8 @@ def build_opportunity_map(
             section_unclaimed[rec.section] += 1
 
         accs = extract_accessions(extract_plain_text(det)) if is_cached else []
-        bioprojects = sorted({a for a in accs if a.startswith(("PRJ", "SAM"))})
+        bioprojects = sorted({a for a in accs if a.startswith("PRJ")})
+        biosamples = sorted({a for a in accs if a.startswith("SAM")})
         srrs = sorted({a for a in accs if a.startswith(("SRR", "ERR", "DRR"))})
         assemblies = sorted({a for a in accs if a.startswith(("GCA_", "GCF_"))})
         data_files = [
@@ -148,6 +149,7 @@ def build_opportunity_map(
                 "outcome_raw": meta["outcome"],
                 "prior": round(prior, 3),
                 "bioproject_count": len(bioprojects),
+                "biosample_count": len(biosamples),
                 "srr_count": len(srrs),
                 "assembly_count": len(assemblies),
                 "accession_count": len(accs),

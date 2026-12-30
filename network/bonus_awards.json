@@ -22,5 +22,19 @@
     "points": 20,
     "role": "Methodology",
     "reason": "PR #25: Add CPU TESS periodic-dip discovery profile with reproducible public-data controls"
+  },
+  {
+    "contributor": "AnasBedr",
+    "affiliation": "UTRGV",
+    "points": 25,
+    "role": "Methodology",
+    "reason": "PR #37: Separate catalog BioProject/BioSample metadata from G3 biological replication evidence (docs/G3_EVIDENCE_SCOPE.md)"
+  },
+  {
+    "contributor": "AnasBedr",
+    "affiliation": "UTRGV",
+    "points": 25,
+    "role": "Validation",
+    "reason": "PR #37: Add evidence_scope verifier rules, legacy provenance warnings, and regression test suite (tests/test_g3_evidence_scope.py)"
   }
 ]

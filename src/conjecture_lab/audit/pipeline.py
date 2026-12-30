@@ -156,6 +156,32 @@ def _gate3_conservation(inp: AuditInput, cfg: AppConfig) -> GateResult:
     )
     n_proj = res["independent_project_count"]
     dnds_info = res["dnds"]
+    candidates = sorted(set(inp.candidate_bioprojects))
+    samples = sorted(set(inp.candidate_biosamples))
+    res.update(
+        candidate_bioproject_count=len(candidates),
+        candidate_biosample_count=len(samples),
+        candidate_bioprojects=candidates,
+        candidate_biosamples=samples,
+        evidence_scope="supplied_homolog_or_cds" if n_proj or dnds_info else "no_sequence_evidence",
+    )
+    if n_proj == 0 and not dnds_info and (candidates or samples):
+        res["evidence_scope"] = "catalog_metadata_only"
+        return GateResult(
+            gate=3,
+            name="演化保守性与选择压",
+            status=GateStatus.SKIP,
+            score=50.0,
+            summary=(
+                f"仅目录元数据：{len(candidates)} 个候选 BioProject，{len(samples)} 个 BioSample；"
+                "尚无跨项目同源序列复现或 dN/dS 证据。"
+            ),
+            metrics=res,
+            notes=[
+                "Catalog accession mentions are discovery leads, not independent "
+                "replications. Supply actual homolog evidence or aligned CDS."
+            ],
+        )
     if n_proj == 0 and not dnds_info:
         return GateResult(
             gate=3,

@@ -67,7 +67,10 @@ class AuditInput(BaseModel):
     protein_sequence: str | None = None
     ligand_smiles: list[str] = Field(default_factory=list)
     accessions: list[str] = Field(default_factory=list)
+    # Explicitly supplied homolog project evidence, not catalog mentions.
     homolog_projects: list[str] = Field(default_factory=list)
+    candidate_bioprojects: list[str] = Field(default_factory=list)
+    candidate_biosamples: list[str] = Field(default_factory=list)
     codon_pair: tuple[str, str] | None = None
     external_structure_metrics: dict[str, float] = Field(default_factory=dict)
     outcome_note: str = ""

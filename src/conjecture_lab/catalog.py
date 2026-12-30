@@ -163,7 +163,7 @@ def sync_all_details(
 
 _ACC_PATTERN = re.compile(
     r"\b(?:GCA_\d+\.\d+|GCF_\d+\.\d+|SRR\d+|ERR\d+|DRR\d+|PRJ[NED][A-Z]\d+|"
-    r"SAM[NED]\d+|WP_\d+\.\d+|NP_\d+\.\d+|XP_\d+\.\d+|YP_\d+\.\d+|"
+    r"(?:SAMN|SAMD|SAMEA|SAME)\d+|WP_\d+\.\d+|NP_\d+\.\d+|XP_\d+\.\d+|YP_\d+\.\d+|"
     r"NC_\d+\.\d+|NZ_[A-Z0-9]+\.\d+|AF-[A-Z0-9]+-F1|[A-Z]{2,3}\d{5,8}\.\d+)\b"
 )
 
@@ -260,7 +260,9 @@ def conjecture_to_audit_input(
     claim = record.summary or record.title
     combined = f"{record.title}\n{record.summary}\n{detail_text}"
     accessions = extract_accessions(combined)
-    bioprojects = sorted({a for a in accessions if a.startswith(("PRJ", "SAM"))})
+    # A catalog mention is a data-discovery lead, not an observed homolog.
+    bioprojects = sorted({a for a in accessions if a.startswith("PRJ")})
+    biosamples = sorted({a for a in accessions if a.startswith("SAM")})
     # Also grab italic taxa from card summary (works even without detail download)
     card_taxa = _ITALIC_TAXON.findall(record.summary or "")
     taxa = list(dict.fromkeys([*card_taxa, *meta["taxa"]]))
@@ -280,7 +282,8 @@ def conjecture_to_audit_input(
         section=record.section,
         keywords=keywords,
         accessions=accessions[:50],
-        homolog_projects=bioprojects[:20],
+        candidate_bioprojects=bioprojects,
+        candidate_biosamples=biosamples,
         outcome_note=meta["outcome"],
         related_ids=meta["related_ids"],
         source_url=record.url,

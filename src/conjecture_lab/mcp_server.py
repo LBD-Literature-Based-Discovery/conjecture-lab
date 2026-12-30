@@ -496,11 +496,13 @@ def tool_get_conjecture(cfg: AppConfig, args: dict[str, Any]) -> dict[str, Any]:
 
     detail = _load_cached_detail(cfg, cid)
     bioprojects: list[str] = []
+    biosamples: list[str] = []
     srrs: list[str] = []
     assemblies: list[str] = []
     if detail:
         accs = extract_accessions(extract_plain_text(detail))
-        bioprojects = sorted({a for a in accs if a.startswith(("PRJ", "SAM"))})
+        bioprojects = sorted({a for a in accs if a.startswith("PRJ")})
+        biosamples = sorted({a for a in accs if a.startswith("SAM")})
         srrs = sorted({a for a in accs if a.startswith(("SRR", "ERR", "DRR"))})
         assemblies = sorted({a for a in accs if a.startswith(("GCA_", "GCF_"))})
 
@@ -578,13 +580,15 @@ def tool_get_conjecture(cfg: AppConfig, args: dict[str, Any]) -> dict[str, Any]:
             "outcome_org": (opp_entry or {}).get("outcome_org", ""),
             "opportunity_score": (opp_entry or {}).get("opportunity_score", None),
             "prior": (opp_entry or {}).get("prior", None),
-            "bioproject_count": (opp_entry or {}).get("bioproject_count", len(bioprojects)),
+            "bioproject_count": len(bioprojects) if detail else (opp_entry or {}).get("bioproject_count", 0),
+            "biosample_count": len(biosamples) if detail else (opp_entry or {}).get("biosample_count", 0),
             "srr_count": (opp_entry or {}).get("srr_count", len(srrs)),
             "assembly_count": (opp_entry or {}).get("assembly_count", len(assemblies)),
             "in_meta_cluster": (opp_entry or {}).get("in_meta_cluster", bool(meta_clusters)),
         },
         "accessions": {
             "bioprojects": bioprojects[:40],
+            "biosamples": biosamples[:40],
             "srrs": srrs[:40],
             "assemblies": assemblies[:20],
         },
