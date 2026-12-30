@@ -14,17 +14,74 @@
   "kind": "initial",
   "verdict": "SUPPORT",
   "metrics": {
-    "independent_projects": 8
+    "independent_projects": 14,
+    "dN_dS": 0.5819,
+    "dN_dS_mean": 0.5847,
+    "dN_dS_iqr": [
+      0.5294,
+      0.6546
+    ],
+    "dN_dS_bio_ng86_median": 0.5685,
+    "dN_dS_lwl85_median": 0.6328,
+    "mean_dN": 0.2936,
+    "mean_dS": 0.4976,
+    "homolog_sequences": 14,
+    "species_count": 12,
+    "aligned_codons_median": 247,
+    "pairwise_comparisons": 90,
+    "aa_identity_median": 0.6329,
+    "evidence_scope": "supplied_homolog_or_cds",
+    "dN_dS_yn00_median": 0.0723
   },
   "tool_versions": {
-    "conjecture_lab": "0.5.0"
+    "conjecture_lab": "0.5.0",
+    "biopython": "1.89",
+    "scipy": "1.18.1",
+    "python": "3.12.12"
   },
-  "parameters": {},
-  "hardware_used": "Apple Silicon CPU",
-  "artifacts": [],
-  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=8（阈值≥2）。",
+  "parameters": {
+    "target_gene": "AcpG / TTHC007 (Associated with circularly permuted group II RNA partner protein, UniRef50_K7R2F0)",
+    "data_sources": [
+      "UniProt UniRef50/UniParc",
+      "NCBI IPG & GenPept/GenBank nuccore",
+      "NCBI BioProject"
+    ],
+    "retrieval_query": "UniProt UniRef50_K7R2F0 (including canonical AcpG TTHC007 BAD72054.1 on Thermus thermophilus HB8 plasmid pTT8 AP008228.1) resolved via UniProtKB/UniParc -> NCBI IPG/GenPept coded_by CDS and BioProject.",
+    "genetic_code_table": 11,
+    "codon_alignment": "Bio.Align.PairwiseAligner global BLOSUM62 (open=-10.0, extend=-0.5) back-translated to gapless in-frame codons",
+    "primary_dnds_method": "conjecture_lab.tools.conservation.estimate_ng86_dnds (NG86+JC median across valid cross-BioProject pairs)",
+    "crosscheck_methods": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ],
+    "min_aligned_codons": 150,
+    "ds_filter": [
+      0.01,
+      2.5
+    ],
+    "representative_pair": {
+      "seq1": "BAD72054.1",
+      "bioproject1": "PRJNA13202",
+      "seq2": "MGC8877571.1",
+      "bioproject2": "PRJNA1227992",
+      "repo_ng86_dN_dS": 0.581
+    },
+    "artifact_path": "network/artifacts/conj_172__T3_dnds_phylo/yisuanwang_dnds_artifact.json"
+  },
+  "hardware_used": "Linux x86_64 CPU",
+  "artifacts": [
+    {
+      "filename": "yisuanwang_dnds_artifact.json",
+      "sha256": "95e1609c9f73463180ddc05d24090aba4417c639800ea0fec883b5a6e9d933dc",
+      "size_bytes": 29337,
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/blob/main/network/artifacts/conj_172__T3_dnds_phylo/yisuanwang_dnds_artifact.json",
+      "kind": "json"
+    }
+  ],
+  "notes": "Sequence-backed T3 analysis of AcpG (TTHC007, UniRef50_K7R2F0), the partner protein adjacent to circularly permuted bacterial group II ribozymes, across 14 independent NCBI BioProjects (12 Thermus / Deinococcota taxa; 5/5 closed replicons are 9.3-57.2 kb plasmids: pTT8, pTA14, pTHEOS02, pTB2, pHB5018e). Across 90 valid pairs (median 247 aligned codons, 63.29% AA identity, mean GC3=93.8%): median dN/dS = 0.5819 (repo NG86, IQR 0.5294-0.6546, 90/90 pairs < 0.85), 0.5685 (Biopython NG86), 0.6328 (LWL85), and 0.0723 (YN00, n=9 convergent pairs accounting for GC3/ts-tv bias). Direct DNA nicking/conjugation initiation requires wet-lab validation.",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
-  "created_at": "2026-12-28T09:02:25+00:00"
+  "created_at": "2026-12-30T03:52:14+00:00"
 }

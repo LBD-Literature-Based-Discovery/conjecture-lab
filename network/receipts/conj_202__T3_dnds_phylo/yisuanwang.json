@@ -14,17 +14,74 @@
   "kind": "initial",
   "verdict": "SUPPORT",
   "metrics": {
-    "independent_projects": 20
+    "independent_projects": 11,
+    "dN_dS": 0.3151,
+    "dN_dS_mean": 0.2431,
+    "dN_dS_iqr": [
+      0.0768,
+      0.354
+    ],
+    "dN_dS_bio_ng86_median": 0.1065,
+    "dN_dS_lwl85_median": 0.0837,
+    "mean_dN": 0.4783,
+    "mean_dS": 1.4811,
+    "homolog_sequences": 11,
+    "species_count": 11,
+    "aligned_codons_median": 384,
+    "pairwise_comparisons": 22,
+    "aa_identity_median": 0.4935,
+    "evidence_scope": "supplied_homolog_or_cds",
+    "dN_dS_yn00_median": 0.0756
   },
   "tool_versions": {
-    "conjecture_lab": "0.5.0"
+    "conjecture_lab": "0.5.0",
+    "biopython": "1.89",
+    "scipy": "1.18.1",
+    "python": "3.12.12"
   },
-  "parameters": {},
-  "hardware_used": "Apple Silicon CPU",
-  "artifacts": [],
-  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=20（阈值≥2）。",
+  "parameters": {
+    "target_gene": "Bacteriophage RtcB RNA 2',3'-cyclic-phosphate:5'-OH tRNA-splicing ligase (PF01139)",
+    "data_sources": [
+      "UniProtKB (PF01139)",
+      "NCBI GenPept/GenBank nuccore",
+      "NCBI BioProject"
+    ],
+    "retrieval_query": "UniProt PF01139 (Viruses) + NCBI protein: Viruses[Organism] AND (\"tRNA splicing ligase\"[Title] OR \"tRNA-splicing ligase\"[Title] OR \"RNA-splicing ligase\"[Title] OR \"RtcB\"[Title]) AND 380:450[SLEN], resolved via GenPept coded_by CDS, NCBI BioProject, and genome feature-table tRNA counts.",
+    "genetic_code_table": 11,
+    "codon_alignment": "Bio.Align.PairwiseAligner global BLOSUM62 (open=-10.0, extend=-0.5) back-translated to gapless in-frame codons",
+    "primary_dnds_method": "conjecture_lab.tools.conservation.estimate_ng86_dnds (NG86+JC median across valid cross-BioProject pairs)",
+    "crosscheck_methods": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ],
+    "min_aligned_codons": 300,
+    "ds_filter": [
+      0.01,
+      2.5
+    ],
+    "representative_pair": {
+      "seq1": "YGD91838.1",
+      "bioproject1": "PRJNA1502461",
+      "seq2": "CAR4816248.1",
+      "bioproject2": "PRJEB110049",
+      "repo_ng86_dN_dS": 0.314
+    },
+    "artifact_path": "network/artifacts/conj_202__T3_dnds_phylo/yisuanwang_dnds_artifact.json"
+  },
+  "hardware_used": "Linux x86_64 CPU",
+  "artifacts": [
+    {
+      "filename": "yisuanwang_dnds_artifact.json",
+      "sha256": "bc09629b05ff7e43e5c76385496243c1b01e31cdc5f5e7fea56cb4f8b53e4a6f",
+      "size_bytes": 13622,
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/blob/main/network/artifacts/conj_202__T3_dnds_phylo/yisuanwang_dnds_artifact.json",
+      "kind": "json"
+    }
+  ],
+  "notes": "Sequence-backed T3 analysis of bacteriophage-encoded RtcB tRNA-splicing ligase (PF01139) across 11 distinct Caudoviricetes phages from 11 independent NCBI BioProjects spanning 6 host genera (Enterococcus, Pseudomonas, Bacillus, Burkholderia, Caulobacter, Wendovervirus; 10/11 phage genomes carry 16-59 annotated tRNA genes). Across 22 valid cross-BioProject pairs (median 384 aligned codons): median dN/dS = 0.3151 (repo NG86, IQR 0.0768-0.3540, max 0.3741; 0.0607 across 7 unsaturated within-genus pairs with dS<=0.16), 0.1065 (Bio NG86, n=14), 0.0837 (LWL85, n=9), 0.0756 (YN00, n=6). Direct protein-mediated excision of tRNA inserts awaits biochemical/RNA-seq confirmation.",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
-  "created_at": "2026-12-28T09:02:28+00:00"
+  "created_at": "2026-12-30T03:52:15+00:00"
 }

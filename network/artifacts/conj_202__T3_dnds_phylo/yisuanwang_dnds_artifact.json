@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_202__T3_dnds_phylo",
+  "conjecture_id": "202",
+  "title": "Some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme",
+  "target_gene_or_family": "Bacteriophage RtcB RNA 2',3'-cyclic-phosphate:5'-OH tRNA-splicing ligase (PF01139)",
+  "evidence_scope": "supplied_homolog_or_cds",
+  "data_sources": [
+    "UniProtKB (PF01139)",
+    "NCBI GenPept/GenBank nuccore",
+    "NCBI BioProject"
+  ],
+  "retrieval_query": "UniProt PF01139 (Viruses) + NCBI protein: Viruses[Organism] AND (\"tRNA splicing ligase\"[Title] OR \"tRNA-splicing ligase\"[Title] OR \"RNA-splicing ligase\"[Title] OR \"RtcB\"[Title]) AND 380:450[SLEN], resolved via GenPept coded_by CDS, NCBI BioProject, and genome feature-table tRNA counts.",
+  "methodology": {
+    "genetic_code_table": 11,
+    "cds_validation": "length % 3 == 0, terminal stop stripped, zero internal premature stop codons",
+    "alignment": "Bio.Align.PairwiseAligner global protein alignment (BLOSUM62, open_gap=-10.0, extend_gap=-0.5) back-translated to gapless in-frame codons",
+    "min_aligned_codons": 300,
+    "ds_filter_range": [
+      0.01,
+      2.5
+    ],
+    "primary_dnds_estimator": "conjecture_lab.tools.conservation.estimate_ng86_dnds (Nei-Gojobori 1986 + Jukes-Cantor)",
+    "crosscheck_estimators": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ]
+  },
+  "summary": {
+    "homolog_sequences": 11,
+    "independent_project_count": 11,
+    "independent_bioprojects": [
+      "PRJEB110049",
+      "PRJEB28527",
+      "PRJEB94355",
+      "PRJNA1311713",
+      "PRJNA1502461",
+      "PRJNA222858",
+      "PRJNA356383",
+      "PRJNA356661",
+      "PRJNA688310",
+      "PRJNA811243",
+      "PRJNA862682"
+    ],
+    "species_count": 11,
+    "valid_pairs_count": 22,
+    "aligned_codons_median": 384,
+    "aligned_codons_range": [
+      356,
+      417
+    ],
+    "aa_identity_median": 0.4935,
+    "gc_mean": 0.4494,
+    "gc3_mean": 0.4496,
+    "dN_stats": {
+      "n": 22,
+      "median": 0.5662,
+      "mean": 0.4783,
+      "min": 0.0022,
+      "max": 0.8323,
+      "q25": 0.0087,
+      "q75": 0.8221
+    },
+    "dS_stats": {
+      "n": 22,
+      "median": 1.9769,
+      "mean": 1.4811,
+      "min": 0.0283,
+      "max": 2.41,
+      "q25": 0.1485,
+      "q75": 2.2177
+    },
+    "dN_dS_repo_ng86": {
+      "n": 22,
+      "median": 0.3151,
+      "mean": 0.2431,
+      "min": 0.0293,
+      "max": 0.3741,
+      "q25": 0.0768,
+      "q75": 0.354
+    },
+    "dN_dS_bio_ng86": {
+      "n": 14,
+      "median": 0.1065,
+      "mean": 0.1294,
+      "min": 0.0277,
+      "max": 0.2464,
+      "q25": 0.0573,
+      "q75": 0.2066
+    },
+    "dN_dS_bio_lwl85": {
+      "n": 9,
+      "median": 0.0837,
+      "mean": 0.1133,
+      "min": 0.0405,
+      "max": 0.2378,
+      "q25": 0.0681,
+      "q75": 0.1229
+    },
+    "dN_dS_bio_yn00": {
+      "n": 6,
+      "median": 0.0756,
+      "mean": 0.0734,
+      "min": 0.0369,
+      "max": 0.1046,
+      "q25": 0.0679,
+      "q75": 0.0769
+    },
+    "representative_pair": {
+      "seq1": "YGD91838.1",
+      "org1": "Pseudomonas phage 4VNF",
+      "bp1": "PRJNA1502461",
+      "seq2": "CAR4816248.1",
+      "org2": "Burkholderia phage vB_BceM_Matilda",
+      "bp2": "PRJEB110049",
+      "aligned_codons": 384,
+      "aa_identity": 0.4948,
+      "repo_ng86": {
+        "codons": 384,
+        "dN": 0.565,
+        "dS": 1.7994,
+        "dN_dS": 0.314,
+        "syn_diffs": 181.5,
+        "nonsyn_diffs": 336.5
+      },
+      "bio_ng86": {
+        "dN": 0.506,
+        "dS": 2.4488,
+        "dN_dS": 0.2066
+      },
+      "bio_lwl85": {
+        "dN": 0.5172,
+        "dS": 2.1747,
+        "dN_dS": 0.2378
+      },
+      "bio_yn00": {
+        "dN": null,
+        "dS": null,
+        "dN_dS": null
+      }
+    },
+    "gate3_verification": {
+      "status": "PASS",
+      "score": 100.0,
+      "evidence_scope": "supplied_homolog_or_cds",
+      "independent_project_count": 11,
+      "representative_pair_dnds": {
+        "codons": 384,
+        "dN": 0.565,
+        "dS": 1.7994,
+        "dN_dS": 0.314,
+        "syn_diffs": 181.5,
+        "nonsyn_diffs": 336.5
+      }
+    }
+  },
+  "sequences": [
+    {
+      "id": "APZ82089.1",
+      "accession": "APZ82089.1",
+      "nucleotide_accession": "KY549443.1",
+      "coded_by": "KY549443.1:140218..141462",
+      "organism": "Enterococcus phage EFP01",
+      "bioproject": "PRJNA356661",
+      "cds_len_bp": 1245,
+      "protein_len_aa": 414,
+      "genome_annotated_trnas": 0
+    },
+    {
+      "id": "APZ82623.1",
+      "accession": "APZ82623.1",
+      "nucleotide_accession": "KY368640.1",
+      "coded_by": "KY368640.1:119209..120414",
+      "organism": "Bacillus phage vB_BsuM-Goe3",
+      "bioproject": "PRJNA356383",
+      "cds_len_bp": 1206,
+      "protein_len_aa": 401,
+      "genome_annotated_trnas": 16
+    },
+    {
+      "id": "UNZ10516.1",
+      "accession": "UNZ10516.1",
+      "nucleotide_accession": "OM966901.1",
+      "coded_by": "complement(OM966901.1:7478..8722)",
+      "organism": "Enterococcus phage vB_OCPT_Bill",
+      "bioproject": "PRJNA811243",
+      "cds_len_bp": 1245,
+      "protein_len_aa": 414,
+      "genome_annotated_trnas": 42
+    },
+    {
+      "id": "WQJ53347.1",
+      "accession": "WQJ53347.1",
+      "nucleotide_accession": "OR769223.1",
+      "coded_by": "complement(OR769223.1:108755..109906)",
+      "organism": "Wendovervirus sonii",
+      "bioproject": "PRJNA688310",
+      "cds_len_bp": 1152,
+      "protein_len_aa": 383,
+      "genome_annotated_trnas": 59
+    },
+    {
+      "id": "CAD0300869.1",
+      "accession": "CAD0300869.1",
+      "nucleotide_accession": "CAJDKA010000002.1",
+      "coded_by": "complement(CAJDKA010000002.1:110415..111659)",
+      "organism": "Enterococcus phage 163",
+      "bioproject": "PRJEB28527",
+      "cds_len_bp": 1245,
+      "protein_len_aa": 414,
+      "genome_annotated_trnas": 42
+    },
+    {
+      "id": "AFU87010.1",
+      "accession": "AFU87010.1",
+      "nucleotide_accession": "JX100813.1",
+      "coded_by": "complement(JX100813.1:136644..137876)",
+      "organism": "Caulobacter phage phiCbK",
+      "bioproject": "PRJNA222858",
+      "cds_len_bp": 1233,
+      "protein_len_aa": 410,
+      "genome_annotated_trnas": 52
+    },
+    {
+      "id": "YGD91838.1",
+      "accession": "YGD91838.1",
+      "nucleotide_accession": "PZ752349.1",
+      "coded_by": "complement(PZ752349.1:67354..68607)",
+      "organism": "Pseudomonas phage 4VNF",
+      "bioproject": "PRJNA1502461",
+      "cds_len_bp": 1254,
+      "protein_len_aa": 417,
+      "genome_annotated_trnas": 26
+    },
+    {
+      "id": "YGD88812.1",
+      "accession": "YGD88812.1",
+      "nucleotide_accession": "PX404140.1",
+      "coded_by": "complement(PX404140.1:67397..68650)",
+      "organism": "Pseudomonas phage O8XK",
+      "bioproject": "PRJNA862682",
+      "cds_len_bp": 1254,
+      "protein_len_aa": 417,
+      "genome_annotated_trnas": 17
+    },
+    {
+      "id": "CAO3858616.1",
+      "accession": "CAO3858616.1",
+      "nucleotide_accession": "OZ347392.2",
+      "coded_by": "complement(OZ347392.2:105728..106972)",
+      "organism": "Enterococcus phage Efm_George",
+      "bioproject": "PRJEB94355",
+      "cds_len_bp": 1245,
+      "protein_len_aa": 414,
+      "genome_annotated_trnas": 53
+    },
+    {
+      "id": "YDT38319.1",
+      "accession": "YDT38319.1",
+      "nucleotide_accession": "PX259839.1",
+      "coded_by": "complement(PX259839.1:101384..102571)",
+      "organism": "Bacillus phage phiBc24",
+      "bioproject": "PRJNA1311713",
+      "cds_len_bp": 1188,
+      "protein_len_aa": 395,
+      "genome_annotated_trnas": 24
+    },
+    {
+      "id": "CAR4816248.1",
+      "accession": "CAR4816248.1",
+      "nucleotide_accession": "OZ474875.1",
+      "coded_by": "complement(OZ474875.1:69452..70675)",
+      "organism": "Burkholderia phage vB_BceM_Matilda",
+      "bioproject": "PRJEB110049",
+      "cds_len_bp": 1224,
+      "protein_len_aa": 407,
+      "genome_annotated_trnas": 29
+    }
+  ],
+  "biological_checks": {
+    "phage_trna_and_within_genus_check": {
+      "genomes_with_annotated_trnas": 10,
+      "total_phage_genomes": 11,
+      "trna_count_range_annotated": [
+        16,
+        59
+      ],
+      "unsaturated_within_genus_pairs_ds_le_0_16": {
+        "pair_count": 7,
+        "dNdS_repo_ng86_values": [
+          0.0607,
+          0.0911,
+          0.0604,
+          0.0555,
+          0.0293,
+          0.0672,
+          0.0768
+        ],
+        "dNdS_repo_ng86_median": 0.0607
+      }
+    }
+  },
+  "scientific_scope_and_caveats": "Strong purifying selection across 11 independent phage BioProjects (10/11 genomes encoding 16-59 tRNAs) supports functional maintenance of phage-encoded protein tRNA-splicing ligase (RtcB). Direct excision of non-ribozyme phage tRNA inserts by a protein endonuclease (e.g., dual-function homing endonuclease) requires biochemical cleavage and RNA-seq junction assays.",
+  "pairwise_columns": [
+    "seq1",
+    "bioproject1",
+    "seq2",
+    "bioproject2",
+    "aligned_codons",
+    "aa_identity",
+    "dN_repo_ng86",
+    "dS_repo_ng86",
+    "dN_dS_repo_ng86",
+    "dN_dS_bio_ng86",
+    "dN_dS_bio_lwl85",
+    "dN_dS_bio_yn00"
+  ],
+  "pairwise_dnds": [
+    [
+      "APZ82089.1",
+      "PRJNA356661",
+      "UNZ10516.1",
+      "PRJNA811243",
+      414,
+      0.9831,
+      0.0076,
+      0.1259,
+      0.0607,
+      0.0573,
+      0.0681,
+      0.0744
+    ],
+    [
+      "APZ82089.1",
+      "PRJNA356661",
+      "CAD0300869.1",
+      "PRJEB28527",
+      414,
+      0.9783,
+      0.0098,
+      0.108,
+      0.0911,
+      0.0861,
+      0.0954,
+      0.1046
+    ],
+    [
+      "APZ82089.1",
+      "PRJNA356661",
+      "YGD91838.1",
+      "PRJNA1502461",
+      356,
+      0.3511,
+      0.8236,
+      2.3485,
+      0.3507,
+      null,
+      null,
+      null
+    ],
+    [
+      "APZ82089.1",
+      "PRJNA356661",
+      "YGD88812.1",
+      "PRJNA862682",
+      356,
+      0.3483,
+      0.8313,
+      2.3485,
+      0.354,
+      null,
+      null,
+      null
+    ],
+    [
+      "APZ82089.1",
+      "PRJNA356661",
+      "CAO3858616.1",
+      "PRJEB94355",
+      414,
+      0.9855,
+      0.0065,
+      0.1083,
+      0.0604,
+      0.0571,
+      0.0825,
+      0.0769
+    ],
+    [
+      "UNZ10516.1",
+      "PRJNA811243",
+      "CAD0300869.1",
+      "PRJEB28527",
+      414,
+      0.9807,
+      0.0087,
+      0.1573,
+      0.0555,
+      0.0525,
+      0.0583,
+      0.0679
+    ],
+    [
+      "UNZ10516.1",
+      "PRJNA811243",
+      "YGD91838.1",
+      "PRJNA1502461",
+      356,
+      0.3483,
+      0.8246,
+      2.41,
+      0.3422,
+      null,
+      null,
+      null
+    ],
+    [
+      "UNZ10516.1",
+      "PRJNA811243",
+      "YGD88812.1",
+      "PRJNA862682",
+      356,
+      0.3455,
+      0.8323,
+      2.41,
+      0.3453,
+      null,
+      null,
+      null
+    ],
+    [
+      "UNZ10516.1",
+      "PRJNA811243",
+      "CAO3858616.1",
+      "PRJEB94355",
+      414,
+      0.9903,
+      0.0044,
+      0.1485,
+      0.0293,
+      0.0277,
+      0.0405,
+      0.0369
+    ],
+    [
+      "CAD0300869.1",
+      "PRJEB28527",
+      "YGD91838.1",
+      "PRJNA1502461",
+      356,
+      0.3483,
+      0.8221,
+      2.2177,
+      0.3707,
+      null,
+      null,
+      null
+    ],
+    [
+      "CAD0300869.1",
+      "PRJEB28527",
+      "YGD88812.1",
+      "PRJNA862682",
+      356,
+      0.3455,
+      0.8297,
+      2.2177,
+      0.3741,
+      null,
+      null,
+      null
+    ],
+    [
+      "CAD0300869.1",
+      "PRJEB28527",
+      "CAO3858616.1",
+      "PRJEB94355",
+      414,
+      0.9807,
+      0.0087,
+      0.1301,
+      0.0672,
+      0.0635,
+      0.0837,
+      0.0799
+    ],
+    [
+      "AFU87010.1",
+      "PRJNA222858",
+      "YGD91838.1",
+      "PRJNA1502461",
+      403,
+      0.5658,
+      0.4356,
+      2.1431,
+      0.2032,
+      0.0904,
+      null,
+      null
+    ],
+    [
+      "AFU87010.1",
+      "PRJNA222858",
+      "YGD88812.1",
+      "PRJNA862682",
+      403,
+      0.5682,
+      0.4326,
+      1.9951,
+      0.2168,
+      0.1226,
+      null,
+      null
+    ],
+    [
+      "AFU87010.1",
+      "PRJNA222858",
+      "CAR4816248.1",
+      "PRJEB110049",
+      391,
+      0.5627,
+      0.429,
+      1.6227,
+      0.2644,
+      0.2337,
+      null,
+      null
+    ],
+    [
+      "YGD91838.1",
+      "PRJNA1502461",
+      "YGD88812.1",
+      "PRJNA862682",
+      417,
+      0.9952,
+      0.0022,
+      0.0283,
+      0.0768,
+      0.1262,
+      0.1229,
+      null
+    ],
+    [
+      "YGD91838.1",
+      "PRJNA1502461",
+      "CAO3858616.1",
+      "PRJEB94355",
+      356,
+      0.3483,
+      0.8198,
+      2.2588,
+      0.3629,
+      null,
+      null,
+      null
+    ],
+    [
+      "YGD91838.1",
+      "PRJNA1502461",
+      "YDT38319.1",
+      "PRJNA1311713",
+      357,
+      0.3697,
+      0.7159,
+      1.9735,
+      0.3627,
+      0.2326,
+      null,
+      null
+    ],
+    [
+      "YGD91838.1",
+      "PRJNA1502461",
+      "CAR4816248.1",
+      "PRJEB110049",
+      384,
+      0.4948,
+      0.565,
+      1.7994,
+      0.314,
+      0.2066,
+      0.2378,
+      null
+    ],
+    [
+      "YGD88812.1",
+      "PRJNA862682",
+      "CAO3858616.1",
+      "PRJEB94355",
+      356,
+      0.3455,
+      0.8275,
+      2.2588,
+      0.3663,
+      null,
+      null,
+      null
+    ],
+    [
+      "YGD88812.1",
+      "PRJNA862682",
+      "YDT38319.1",
+      "PRJNA1311713",
+      357,
+      0.3697,
+      0.7189,
+      1.9803,
+      0.363,
+      0.2464,
+      null,
+      null
+    ],
+    [
+      "YGD88812.1",
+      "PRJNA862682",
+      "CAR4816248.1",
+      "PRJEB110049",
+      384,
+      0.4922,
+      0.5675,
+      1.7947,
+      0.3162,
+      0.2086,
+      0.2305,
+      null
+    ]
+  ]
+}

@@ -14,17 +14,77 @@
   "kind": "initial",
   "verdict": "SUPPORT",
   "metrics": {
-    "independent_projects": 7
+    "independent_projects": 13,
+    "dN_dS": 0.0872,
+    "dN_dS_mean": 0.0914,
+    "dN_dS_iqr": [
+      0.0767,
+      0.0986
+    ],
+    "dN_dS_bio_ng86_median": 0.0785,
+    "dN_dS_lwl85_median": 0.1139,
+    "mean_dN": 0.0926,
+    "mean_dS": 1.1754,
+    "homolog_sequences": 13,
+    "species_count": 8,
+    "aligned_codons_median": 420,
+    "pairwise_comparisons": 64,
+    "aa_identity_median": 0.8381,
+    "evidence_scope": "supplied_homolog_or_cds",
+    "dN_dS_yn00_median": 0.0874,
+    "partner_slh_independent_projects": 8,
+    "partner_slh_dN_dS": 0.0926
   },
   "tool_versions": {
-    "conjecture_lab": "0.5.0"
+    "conjecture_lab": "0.5.0",
+    "biopython": "1.89",
+    "scipy": "1.18.1",
+    "python": "3.12.12"
   },
-  "parameters": {},
-  "hardware_used": "Apple Silicon CPU",
-  "artifacts": [],
-  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=7（阈值≥2）。",
+  "parameters": {
+    "target_gene": "Brevibacillus SLH-proximal 421-aa group II intron RT/maturase IEP (WP_024985202.1) & co-localized 779-aa SLH surface protein (WP_228006658.1)",
+    "data_sources": [
+      "NCBI RefSeq Protein",
+      "NCBI IPG",
+      "NCBI GenBank nuccore",
+      "NCBI BioProject"
+    ],
+    "retrieval_query": "NCBI RefSeq protein: Brevibacillus[Organism] AND \"group II intron\"[All Fields] AND 418:435[SLEN] (seeded by WP_024985202.1 flanking distant SLH loci on B. borstelensis GCF_964020885.1) plus Brevibacillus[Organism] AND \"S-layer homology\"[All Fields] AND 750:790[SLEN] (>=45% AA id to WP_228006658.1), resolved via NCBI IPG to INSDC CDS and independent BioProjects.",
+    "genetic_code_table": 11,
+    "codon_alignment": "Bio.Align.PairwiseAligner global BLOSUM62 (open=-10.0, extend=-0.5) back-translated to gapless in-frame codons",
+    "primary_dnds_method": "conjecture_lab.tools.conservation.estimate_ng86_dnds (NG86+JC median across valid cross-BioProject pairs)",
+    "crosscheck_methods": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ],
+    "min_aligned_codons": 300,
+    "ds_filter": [
+      0.01,
+      2.5
+    ],
+    "representative_pair": {
+      "seq1": "GED55831.1",
+      "bioproject1": "PRJDB5988",
+      "seq2": "MIZ0117767.1",
+      "bioproject2": "PRJNA1531683",
+      "repo_ng86_dN_dS": 0.087
+    },
+    "artifact_path": "network/artifacts/conj_187__T3_dnds_phylo/yisuanwang_dnds_artifact.json"
+  },
+  "hardware_used": "Linux x86_64 CPU",
+  "artifacts": [
+    {
+      "filename": "yisuanwang_dnds_artifact.json",
+      "sha256": "ec3ecbd6e83b4fd3e49cc26e6283862702a3153dab522c99bb1c3be8cca4beb3",
+      "size_bytes": 29858,
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/blob/main/network/artifacts/conj_187__T3_dnds_phylo/yisuanwang_dnds_artifact.json",
+      "kind": "json"
+    }
+  ],
+  "notes": "Sequence-backed T3 analysis of Brevibacillus group II intron IEP (421-aa WP_024985202.1 family) and co-localized SLH surface protein (779-aa WP_228006658.1 family). In complete B. borstelensis chromosome GCF_964020885.1 (PRJEB71438; 44 group II intron IEPs, 16 SLH CDS), identical WP_024985202.1 copies flank two SLH loci 1.04 Mb apart (1.56 Mb, 6.1 kb from WP_448027722.1; 2.60 Mb, 8.6 kb from WP_228006658.1). IEP orthologs across 13 independent Brevibacillus BioProjects (8 species, 64 pairs, median 420 codons): median dN/dS = 0.0872 (repo NG86, IQR 0.0767-0.0986), 0.0785 (Bio NG86), 0.1139 (LWL85), 0.0874 (YN00, n=56). Co-localized SLH orthologs (8 BioProjects, 23 pairs, 778 codons): median dN/dS = 0.0926 (repo NG86). Direct trans-splicing junctions require transcriptomic/experimental verification.",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
-  "created_at": "2026-12-28T09:02:27+00:00"
+  "created_at": "2026-12-30T03:52:15+00:00"
 }
