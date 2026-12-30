@@ -27,6 +27,55 @@ def _gate_to_verdict(status: GateStatus) -> Literal["SUPPORT", "REFUTE", "INCONC
     return "INCONCLUSIVE"
 
 
+def _format_t1_auto_notes(
+    gate_res: Any,
+    verdict: str,
+    demoted_high_hit: bool,
+) -> str:
+    """Format reproducible T1 provenance notes with queries and top representative works."""
+    m = gate_res.metrics or {}
+    engine = m.get("engine") or "literature"
+    strict_q = m.get("strict_query") or ""
+    broad_q = m.get("broad_query") or ""
+    strict_hits = int(m.get("strict_hits") or 0)
+    broad_hits = int(m.get("broad_hits") or 0)
+
+    parts = [f"Auto-run gate G1 (verdict={verdict}, status={gate_res.status.value}) via {engine}."]
+    if strict_q or broad_q:
+        parts.append(
+            f'Queries: strict_query="{strict_q}" (strict_hits={strict_hits}), '
+            f'broad_query="{broad_q}" (broad_hits={broad_hits}).'
+        )
+    if demoted_high_hit:
+        parts.append(
+            "Defaulted verdict from REFUTE to INCONCLUSIVE because automated hit counts (>15) "
+            "require manual relevance screening to distinguish genuine prior art from broad/off-topic hits."
+        )
+    elif not m.get("offline"):
+        parts.append("Manual relevance screening recommended before finalizing submission.")
+
+    papers = m.get("papers") or []
+    if isinstance(papers, list) and papers:
+        cite_items: list[str] = []
+        for p in papers[:5]:
+            if not isinstance(p, dict):
+                continue
+            pid = str(p.get("id") or "").strip()
+            year = str(p.get("year") or "").strip()
+            title = str(p.get("title") or "").strip()
+            journal = str(p.get("journal") or "").strip()
+            doi = str(p.get("doi") or "").strip()
+            meta = ", ".join(x for x in (journal, f"doi:{doi}" if doi else "") if x)
+            label = " ".join(x for x in (pid, f"({year})" if year else "") if x)
+            snippet = f'{label} "{title}"' if label else f'"{title}"'
+            if meta:
+                snippet += f" ({meta})"
+            cite_items.append(snippet.strip())
+        if cite_items:
+            parts.append("Representative hits: " + "; ".join(cite_items) + ".")
+    return " ".join(parts)
+
+
 _TASK_TO_GATE: dict[str, int] = {
     "T1_lit_audit": 1,
     "T2_sra_contam": 2,
@@ -158,7 +207,17 @@ def auto_run_task(
         artifacts.append(report_json)
 
     verdict = _gate_to_verdict(gate_res.status)
-    auto_notes = notes or f"Auto-run gate G{gate_num} ({gate_res.status.value}): {gate_res.summary}"
+    demoted_high_hit = False
+    if task.task_type == "T1_lit_audit" and gate_res.status == GateStatus.FAIL:
+        # High automated hit counts often reflect broad/off-topic matches; avoid auto-REFUTE without manual screening.
+        verdict = "INCONCLUSIVE"
+        demoted_high_hit = True
+    if notes:
+        auto_notes = notes
+    elif task.task_type == "T1_lit_audit":
+        auto_notes = _format_t1_auto_notes(gate_res, verdict=verdict, demoted_high_hit=demoted_high_hit)
+    else:
+        auto_notes = f"Auto-run gate G{gate_num} ({gate_res.status.value}): {gate_res.summary}"
     receipt_path, receipt = pack_receipt(
         network_dir=net_dir,
         task_id=task_id,

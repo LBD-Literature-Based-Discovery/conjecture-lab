@@ -15,11 +15,29 @@ PUBMED_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fc
 
 _STOPWORDS = {
     "some", "may", "use", "uses", "using", "the", "and", "for", "with", "from",
-    "that", "this", "their", "into", "like", "across", "diverse", "certain",
+    "that", "this", "their", "into", "onto", "upon", "like", "unlike", "across",
+    "diverse", "certain", "many", "most", "more", "less", "few", "several",
+    "other", "others", "such", "same", "similar", "different", "both", "each",
+    "every", "either", "neither", "own", "only", "solely", "nearly", "widely",
+    "independently", "often", "still", "even", "also", "just", "rather",
+    "instead", "about", "after", "before", "between", "within", "without",
+    "through", "during", "under", "above", "below", "along", "around", "against",
+    "toward", "towards", "while", "where", "when", "which", "whose", "whether",
+    "than", "then", "not", "but", "yet", "nor", "via", "per", "very", "much",
+    "been", "being", "were", "was", "are", "can", "could", "might", "would",
+    "should", "have", "has", "had", "itself", "themselves", "new", "known",
+    "unknown", "common", "rare", "large", "small", "long", "high", "low",
+    "first", "second", "third", "multiple", "single", "double", "two", "three",
     "genes", "gene", "proteins", "protein", "bacteria", "bacterial", "microbes",
-    "candidate", "novel", "largely", "overlooked", "belong", "most", "animals",
-    "vertebrates", "eukaryotes", "genomes", "dna", "rna", "can", "have", "has",
-    "read", "encode", "cut", "family", "short", "sites", "reads", "soil",
+    "candidate", "novel", "largely", "overlooked", "belong", "animals",
+    "vertebrates", "eukaryotes", "genomes", "genome", "dna", "rna", "rnas",
+    "group", "read", "reads", "encode", "encodes", "encoding", "cut", "cuts",
+    "family", "short", "sites", "soil", "build", "make", "makes", "making",
+    "take", "takes", "give", "gives", "find", "found", "show", "shows", "shown",
+    "help", "helps", "keep", "keeps", "form", "forms", "work", "works", "allow",
+    "allows", "cause", "causes", "lead", "leads", "lack", "lacks", "lost",
+    "lose", "loses", "losing", "spread", "supply", "persist", "copy", "copies",
+    "modify", "modifies",
 }
 
 
@@ -44,16 +62,25 @@ def extract_query_terms(title: str, keywords: list[str] | None = None) -> list[s
                 break
     # 1. Specific technical tokens from title (e.g., Solirubrobacterales, GPR139, Eco29kI, GAA)
     title_tokens = re.findall(r"[A-Za-z][A-Za-z0-9_-]{2,}", title)
-    # Rank rare/capitalized/alphanumeric tokens first
+    # Rank rare/capitalized/alphanumeric tokens first, avoiding false boost on sentence-initial words
     scored = sorted(
-        title_tokens,
-        key=lambda t: (
-            -(1 if any(ch.isdigit() for ch in t) else 0),
-            -(1 if (len(t) >= 4 and t[0].isupper() and not t.isupper()) else 0),
-            -len(t),
+        enumerate(title_tokens),
+        key=lambda item: (
+            -(1 if any(ch.isdigit() for ch in item[1]) else 0),
+            -(
+                1
+                if (
+                    item[0] > 0
+                    and len(item[1]) >= 4
+                    and item[1][0].isupper()
+                    and not item[1].isupper()
+                )
+                else 0
+            ),
+            -len(item[1]),
         ),
     )
-    for tok in scored:
+    for _, tok in scored:
         low = tok.lower()
         if low in _STOPWORDS or low in seen:
             continue

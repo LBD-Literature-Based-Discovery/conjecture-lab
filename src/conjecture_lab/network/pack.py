@@ -83,6 +83,46 @@ def extract_metrics_from_file(path: Path, task_type: TaskType) -> dict[str, Any]
     return {}
 
 
+def extract_parameters_from_file(path: Path, task_type: TaskType) -> dict[str, Any]:
+    """Auto-extract provenance parameters (e.g. literature queries & top hits) from `report.json`."""
+    if path.suffix.lower() != ".json":
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(data, dict) or "gates" not in data:
+        return {}
+
+    by_gate = {int(g["gate"]): g for g in data.get("gates") or [] if isinstance(g, dict) and "gate" in g}
+    if task_type == "T1_lit_audit" and 1 in by_gate:
+        m = by_gate[1].get("metrics") or {}
+        params: dict[str, Any] = {}
+        for field in ("strict_query", "broad_query", "engine"):
+            val = m.get(field)
+            if isinstance(val, str) and val.strip():
+                params[field] = val.strip()
+        if m.get("offline") is True:
+            params["offline"] = True
+        papers = m.get("papers") or []
+        if isinstance(papers, list) and papers:
+            rep_works: list[dict[str, str]] = []
+            for item in papers[:5]:
+                if not isinstance(item, dict):
+                    continue
+                entry = {
+                    k: str(item.get(k) or "").strip()
+                    for k in ("id", "year", "title", "journal", "doi", "source")
+                    if str(item.get(k) or "").strip()
+                }
+                if entry:
+                    rep_works.append(entry)
+            if rep_works:
+                params["representative_works"] = rep_works
+        return params
+    return {}
+
+
 def detect_github_user() -> str:
     if shutil.which("gh"):
         proc = subprocess.run(["gh", "api", "user", "-q", ".login"], capture_output=True, text=True)
@@ -99,6 +139,7 @@ def pack_receipt(
     verdict: Literal["SUPPORT", "REFUTE", "INCONCLUSIVE"] = "INCONCLUSIVE",
     kind: Literal["initial", "replication", "dispute"] | None = None,
     metrics: dict[str, Any] | None = None,
+    parameters: dict[str, Any] | None = None,
     from_file: Path | None = None,
     artifact_paths: list[Path] | None = None,
     artifact_urls: list[str] | None = None,
@@ -116,10 +157,14 @@ def pack_receipt(
 
     handle = contributor.strip().lstrip("@")
     merged_metrics: dict[str, Any] = {}
+    merged_parameters: dict[str, Any] = {}
     if from_file is not None:
         merged_metrics.update(extract_metrics_from_file(from_file, task.task_type))
+        merged_parameters.update(extract_parameters_from_file(from_file, task.task_type))
     if metrics:
         merged_metrics.update(metrics)
+    if parameters:
+        merged_parameters.update(parameters)
 
     artifacts: list[ArtifactRef] = []
     urls = list(artifact_urls or [])
@@ -161,6 +206,7 @@ def pack_receipt(
         kind=eff_kind,
         verdict=verdict,
         metrics=merged_metrics,
+        parameters=merged_parameters,
         tool_versions={"conjecture_lab": __version__},
         hardware_used=hardware_used,
         artifacts=artifacts,
