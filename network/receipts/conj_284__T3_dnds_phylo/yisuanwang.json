@@ -14,17 +14,74 @@
   "kind": "replication",
   "verdict": "SUPPORT",
   "metrics": {
-    "independent_projects": 3
+    "independent_projects": 9,
+    "dN_dS": 0.1085,
+    "dN_dS_mean": 0.1221,
+    "dN_dS_iqr": [
+      0.0889,
+      0.1372
+    ],
+    "dN_dS_bio_ng86_median": 0.1056,
+    "dN_dS_lwl85_median": 0.1277,
+    "mean_dN": 0.1809,
+    "mean_dS": 1.4794,
+    "homolog_sequences": 9,
+    "species_count": 9,
+    "aligned_codons_median": 243,
+    "pairwise_comparisons": 25,
+    "aa_identity_median": 0.8025,
+    "evidence_scope": "supplied_homolog_or_cds",
+    "dN_dS_yn00_median": 0.0506
   },
   "tool_versions": {
-    "conjecture_lab": "0.5.0"
+    "conjecture_lab": "0.5.0",
+    "biopython": "1.89",
+    "scipy": "1.18.1",
+    "python": "3.12.12"
   },
-  "parameters": {},
-  "hardware_used": "Apple Silicon CPU",
-  "artifacts": [],
-  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=3（阈值≥2）。",
+  "parameters": {
+    "target_gene": "Truncated 243-aa archaeal TnpB-relative nuclease (UniRef50_Q8ZXV5, Cas12f1-like TNB / OrfB_Zn_ribbon pfam07282)",
+    "data_sources": [
+      "UniProt UniRef50",
+      "NCBI GenPept/GenBank nuccore",
+      "NCBI BioProject"
+    ],
+    "retrieval_query": "UniProt UniRef50_Q8ZXV5 (representative Q8ZXV5 / AAL63241.1, Pyrobaculum aerophilum IM2, 243 aa) mapped via EMBL/GenPept coded_by coordinates and NCBI BioProject DBLINK across Thermoproteaceae genomes.",
+    "genetic_code_table": 11,
+    "codon_alignment": "Bio.Align.PairwiseAligner global BLOSUM62 (open=-10.0, extend=-0.5) back-translated to gapless in-frame codons",
+    "primary_dnds_method": "conjecture_lab.tools.conservation.estimate_ng86_dnds (NG86+JC median across valid cross-BioProject pairs)",
+    "crosscheck_methods": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ],
+    "min_aligned_codons": 200,
+    "ds_filter": [
+      0.01,
+      2.5
+    ],
+    "representative_pair": {
+      "seq1": "ABO08108.1",
+      "bioproject1": "PRJNA18111",
+      "seq2": "ACB39149.1",
+      "bioproject2": "PRJNA15645",
+      "repo_ng86_dN_dS": 0.1085
+    },
+    "artifact_path": "network/artifacts/conj_284__T3_dnds_phylo/yisuanwang_dnds_artifact.json"
+  },
+  "hardware_used": "Linux x86_64 CPU",
+  "artifacts": [
+    {
+      "filename": "yisuanwang_dnds_artifact.json",
+      "sha256": "7d9baae87fce7298242c4b4a2b1b937168c5a451cbe382818b513474e74b661a",
+      "size_bytes": 13619,
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/blob/main/network/artifacts/conj_284__T3_dnds_phylo/yisuanwang_dnds_artifact.json",
+      "kind": "json"
+    }
+  ],
+  "notes": "Sequence-backed T3 replication on UniRef50_Q8ZXV5 (243-aa truncated archaeal TnpB-relative retaining RuvC + OrfB_Zn_ribbon catalytic core without TnpB's N-terminal DNA-recognition lobe) across 9 Thermoproteaceae species from 9 independent NCBI BioProjects (Pyrobaculum aerophilum PRJNA172, P. islandicum PRJNA16743, P. calidifontis PRJNA18111, P. neutrophilum PRJNA15645, P. oguniense PRJNA42375, P. ferrireducens PRJNA74711, P. arsenaticum PRJNA616129, Thermoproteus tenax PRJEA49419, T. uzoniensis PRJNA64455; all 732 bp with 100%-conserved Zn-ribbon CxxC motifs at 182-185 and 198-201). Across 25 valid pairs (exact 243 aligned codons, median 80.25% AA identity): median dN/dS = 0.1085 (repo NG86, IQR 0.0889-0.1372), 0.1056 (Biopython NG86), 0.1277 (LWL85, n=17). Substrate specificity for host tRNA awaits biochemical validation.",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
-  "created_at": "2026-12-28T09:02:24+00:00"
+  "created_at": "2026-12-30T03:49:52+00:00"
 }

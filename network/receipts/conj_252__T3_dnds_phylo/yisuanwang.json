@@ -14,17 +14,74 @@
   "kind": "replication",
   "verdict": "SUPPORT",
   "metrics": {
-    "independent_projects": 20
+    "independent_projects": 27,
+    "dN_dS": 0.4445,
+    "dN_dS_mean": 0.456,
+    "dN_dS_iqr": [
+      0.3801,
+      0.5337
+    ],
+    "dN_dS_bio_ng86_median": 0.3435,
+    "dN_dS_lwl85_median": 0.3349,
+    "mean_dN": 0.2535,
+    "mean_dS": 0.5366,
+    "homolog_sequences": 27,
+    "species_count": 27,
+    "aligned_codons_median": 282,
+    "pairwise_comparisons": 351,
+    "aa_identity_median": 0.655,
+    "evidence_scope": "supplied_homolog_or_cds",
+    "dN_dS_yn00_median": 0.1944
   },
   "tool_versions": {
-    "conjecture_lab": "0.5.0"
+    "conjecture_lab": "0.5.0",
+    "biopython": "1.89",
+    "scipy": "1.18.1",
+    "python": "3.12.12"
   },
-  "parameters": {},
-  "hardware_used": "Apple Silicon CPU",
-  "artifacts": [],
-  "notes": "Auto-run gate G3 (PASS): 跨独立项目数=20（阈值≥2）。",
+  "parameters": {
+    "target_gene": "PDCD1 (Programmed cell death 1 / PD-1)",
+    "data_sources": [
+      "NCBI Entrez RefSeq nuccore",
+      "NCBI Gene",
+      "NCBI BioProject"
+    ],
+    "retrieval_query": "NCBI RefSeq nuccore: (PDCD1[Gene Name] OR Pdcd1[Gene Name]) AND (\"Carnivora\"[Organism] OR \"Rodentia\"[Organism] OR \"Perissodactyla\"[Organism] OR \"Cetartiodactyla\"[Organism] OR \"Pholidota\"[Organism]) AND refseq[filter] AND mrna[filter]; plus direct RefSeq locus inspection of Manis javanica (PRJNA1247575) and Jaculus jaculus (PRJNA778790).",
+    "genetic_code_table": 1,
+    "codon_alignment": "Bio.Align.PairwiseAligner global BLOSUM62 (open=-10.0, extend=-0.5) back-translated to gapless in-frame codons",
+    "primary_dnds_method": "conjecture_lab.tools.conservation.estimate_ng86_dnds (NG86+JC median across valid cross-BioProject pairs)",
+    "crosscheck_methods": [
+      "Bio.codonalign NG86",
+      "Bio.codonalign LWL85",
+      "Bio.codonalign YN00"
+    ],
+    "min_aligned_codons": 200,
+    "ds_filter": [
+      0.01,
+      2.5
+    ],
+    "representative_pair": {
+      "seq1": "XM_026490766.3",
+      "bioproject1": "PRJNA832286",
+      "seq2": "XM_003474548.4",
+      "bioproject2": "PRJNA1572395",
+      "repo_ng86_dN_dS": 0.4445
+    },
+    "artifact_path": "network/artifacts/conj_252__T3_dnds_phylo/yisuanwang_dnds_artifact.json"
+  },
+  "hardware_used": "Linux x86_64 CPU",
+  "artifacts": [
+    {
+      "filename": "yisuanwang_dnds_artifact.json",
+      "sha256": "662126eae0d4a46cbe70b5c4f02b3bad534fa598836cb36469562db5b96c8fad",
+      "size_bytes": 91849,
+      "url": "https://github.com/LBD-Literature-Based-Discovery/conjecture-lab/blob/main/network/artifacts/conj_252__T3_dnds_phylo/yisuanwang_dnds_artifact.json",
+      "kind": "json"
+    }
+  ],
+  "notes": "Sequence-backed T3 replication across 27 intact mammalian PDCD1 RefSeq CDS orthologs from 27 independent NCBI BioProjects (including intact Manis pentadactyla XM_036900931.2 / PRJNA984222; 351 valid pairs, median 282 aligned codons): median dN/dS = 0.4445 (repo NG86, IQR 0.3801-0.5337), 0.3435 (Biopython NG86), 0.3349 (LWL85), 0.1944 (YN00, n=298). Direct disruption/loss checks: Manis javanica XM_037009765.1 (PRJNA1247575, chr12 NC_133167.1) is annotated LOW QUALITY PROTEIN with 2 genomic frameshift indels and relaxed dN/dS vs M. pentadactyla (0.5460 repo NG86 / 0.4166 YN00); Jaculus jaculus (GCF_020740685.1, PRJNA778790) has 0 annotated Pdcd1 genes despite intact chr4 syntenic markers (Agxt, Kif1a, Lrrfip1, Rbm44 on NC_059105.1).",
   "disputes_contributor": "",
   "dispute_accepted": false,
   "license": "CC-BY-4.0",
-  "created_at": "2026-12-28T09:02:23+00:00"
+  "created_at": "2026-12-30T03:49:52+00:00"
 }
