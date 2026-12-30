@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T13:10:29+00:00",
+  "updated_at": "2026-12-30T03:22:50+00:00",
   "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
   "consortium": "The LBD Conjecture-Lab Consortium",
   "stats": {
@@ -10,8 +10,8 @@
     "verified": 0,
     "disputed": 0,
     "total_receipts": 15,
-    "total_contributors": 4,
-    "coauthors_count": 3,
+    "total_contributors": 5,
+    "coauthors_count": 4,
     "completion_pct": 0.0,
     "by_type": {
       "T1_lit_audit": {
@@ -207,6 +207,26 @@
       "credit_roles": [
         "Methodology",
         "Software",
+        "Validation"
+      ],
+      "sections": [],
+      "conjecture_count": 0
+    },
+    {
+      "handle": "AnasBedr",
+      "display_name": "AnasBedr",
+      "orcid": "",
+      "affiliation": "UTRGV",
+      "points": 50.0,
+      "tier": "Tier 2 · Co-Author",
+      "tier_rank": 2,
+      "tasks_total": 0,
+      "initial_count": 0,
+      "replication_count": 0,
+      "dispute_won_count": 0,
+      "full_conjectures_completed": 0,
+      "credit_roles": [
+        "Methodology",
         "Validation"
       ],
       "sections": [],

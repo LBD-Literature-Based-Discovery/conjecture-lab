@@ -133,9 +133,9 @@ def auto_run_task(
                 "Provide `--dna-fasta <contig.fasta>` to compute GC z-score, ambiguous fraction, and tetranucleotide consistency.",
             ],
             "T3_dnds_phylo": [
-                "This conjecture currently has 0 cached BioProject accessions and no CDS pairs.",
-                "Run `conjecture-lab net next --type T3_dnds_phylo --ready-only` to pick a data-ready target (PRJ >= 2), "
-                "or supply homolog CDS alignments via `conjecture-lab net pack`.",
+                "Catalog BioProject or BioSample mentions do not establish homolog replication.",
+                "Inspect candidate accessions and supply independently supported homolog evidence "
+                "or aligned CDS with documented provenance via net pack.",
             ],
             "T5_via_decoy": [
                 "Provide `--structure <query.cif> --structure-db <target_dir_or_file>` to run VIA-align retro-backbone decoy checks.",

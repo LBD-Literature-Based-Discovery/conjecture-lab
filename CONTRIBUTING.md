@@ -66,6 +66,8 @@ conjecture-lab net submit --task <task_id> --dry-run   # drop --dry-run to open 
 ---
 
 ## Receipt & PR Integrity Rules (Enforced by CI)
+
+**T3 evidence scope:** catalog accessions (including BioProject and BioSample identifiers) are candidate data sources only. Metadata-only G3 is neutral and does not establish homolog replication or a verified dN/dS result; substantiate a scientific receipt with actual evidence. See [the methodological note](docs/G3_EVIDENCE_SCOPE.md).
 1. **Strict author match**: Your receipt file must live at `network/receipts/<task_id>/<your_github_handle>.json`. CI rejects PRs where `<filename>` does not match the PR author.
 2. **No empty `SKIP` submissions**: Only submit substantive, data-backed outputs. `T2`/`T3`/`T5` gates that report `SKIP` will not pack empty scoring receipts.
 3. **No big binaries in Git**: Host `.cif`, `.pdb`, `.tsv`, `.fastq`, and trajectories externally (Zenodo, Hugging Face Dataset, GitHub Release) and commit only the `< 20 KB` receipt JSON with its 64-hex `SHA-256` digest and URL.

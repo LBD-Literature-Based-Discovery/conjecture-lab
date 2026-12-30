@@ -64,6 +64,9 @@ def extract_metrics_from_file(path: Path, task_type: TaskType) -> dict[str, Any]
     if task_type == "T3_dnds_phylo" and 3 in by_gate:
         m = by_gate[3].get("metrics") or {}
         out = {"independent_projects": int(m.get("independent_project_count") or 0)}
+        for field in ("candidate_bioproject_count", "candidate_biosample_count", "evidence_scope"):
+            if field in m:
+                out[field] = m[field]
         dnds = (m.get("dnds") or {}).get("dN_dS")
         if dnds is not None:
             out["dN_dS"] = float(dnds)

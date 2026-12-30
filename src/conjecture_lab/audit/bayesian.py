@@ -60,6 +60,8 @@ def _gate_likelihood_ratio(g: GateResult) -> tuple[float, str]:
         return 0.18, "检出高危载体/污染/极端 GC 偏移，大幅压低后验"
 
     if g.gate == 3:  # Independent project replication & dN/dS
+        if g.metrics.get("evidence_scope") == "catalog_metadata_only":
+            return 1.0, "Catalog accessions are discovery metadata, not homolog replication."
         n_proj = int(g.metrics.get("independent_project_count") or 0)
         dnds = (g.metrics.get("dnds") or {}).get("dN_dS")
         lr = 1.0

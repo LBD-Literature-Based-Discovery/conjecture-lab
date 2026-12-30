@@ -31,6 +31,8 @@ def is_empty_skip_receipt(rec: Receipt) -> bool:
     if "(SKIP)" in notes_up or "GATE G" in notes_up and "SKIP:" in notes_up:
         return True
     if rec.task_type == "T3_dnds_phylo":
+        if rec.metrics.get("evidence_scope") == "catalog_metadata_only":
+            return True
         indep = rec.metrics.get("independent_projects") or 0
         has_dnds = rec.metrics.get("dN_dS") is not None
         has_species = rec.metrics.get("species_count") is not None
@@ -125,6 +127,23 @@ def verify_receipt_file(
                 res.errors.append(f"Metric `{mk}` must be numeric, got {type(val).__name__}.")
             elif not (lo <= float(val) <= hi):
                 res.errors.append(f"Metric `{mk}`={val} out of valid bounds [{lo}, {hi}].")
+
+    if rec.task_type == "T3_dnds_phylo":
+        scope = rec.metrics.get("evidence_scope")
+        if scope == "catalog_metadata_only":
+            if rec.verdict != "INCONCLUSIVE":
+                res.errors.append("Catalog metadata alone cannot support or refute a biological conjecture.")
+            if ((rec.metrics.get("independent_projects") or 0) != 0
+                    or rec.metrics.get("dN_dS") is not None
+                    or rec.metrics.get("species_count") is not None):
+                res.errors.append("Metadata-only receipts cannot claim independent homologs or sequence-derived metrics.")
+        elif (rec.verdict == "SUPPORT" and rec.metrics.get("dN_dS") is None
+              and not rec.artifacts and not rec.parameters):
+            res.warnings.append(
+                "Legacy/support receipt lacks a dN/dS estimate or recorded artifact/parameters; "
+                "independent-project count alone does not establish homolog replication. "
+                "Review underlying evidence before interpreting biological support."
+            )
 
     if spec["require_artifact"] and len(rec.artifacts) == 0:
         res.errors.append(
