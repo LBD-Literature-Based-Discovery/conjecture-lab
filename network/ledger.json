@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:15:00+00:00",
+  "updated_at": "2026-12-31T09:23:53+00:00",
   "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
   "consortium": "The LBD Conjecture-Lab Consortium",
   "stats": {
     "total_tasks": 1620,
-    "open": 1593,
-    "submitted": 25,
+    "open": 1592,
+    "submitted": 26,
     "verified": 2,
     "disputed": 0,
-    "total_receipts": 29,
+    "total_receipts": 30,
     "total_contributors": 6,
     "coauthors_count": 6,
     "completion_pct": 0.12,
@@ -17,7 +17,7 @@
       "T1_lit_audit": {
         "total": 270,
         "verified": 0,
-        "submitted": 10,
+        "submitted": 11,
         "disputed": 0
       },
       "T2_sra_contam": {
@@ -241,11 +241,11 @@
       "display_name": "Alberto7131",
       "orcid": "",
       "affiliation": "",
-      "points": 50.0,
+      "points": 55.0,
       "tier": "Tier 2 · Co-Author",
       "tier_rank": 2,
-      "tasks_total": 10,
-      "initial_count": 10,
+      "tasks_total": 11,
+      "initial_count": 11,
       "replication_count": 0,
       "dispute_won_count": 0,
       "full_conjectures_completed": 0,
@@ -256,11 +256,12 @@
       "sections": [
         "animals-and-humans",
         "cellular-complexity",
+        "genetic-codes",
         "genome-rearrangement",
         "mobile-dna",
         "splicing"
       ],
-      "conjecture_count": 10
+      "conjecture_count": 11
     },
     {
       "handle": "AnasBedr",
@@ -285,6 +286,14 @@
   ],
   "open_disputes": [],
   "recent_events": [
+    {
+      "created_at": "2026-12-31T08:38:15+00:00",
+      "task_id": "conj_4__T1_lit_audit",
+      "contributor": "Alberto7131",
+      "award_kind": "initial",
+      "verdict": "INCONCLUSIVE",
+      "points": 5.0
+    },
     {
       "created_at": "2026-12-30T03:52:15+00:00",
       "task_id": "conj_187__T3_dnds_phylo",
