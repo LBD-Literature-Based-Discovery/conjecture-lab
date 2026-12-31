@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task_id": "conj_4__T1_lit_audit",
+  "conjecture_id": "4",
+  "task_type": "T1_lit_audit",
+  "contributor": "Alberto7131",
+  "display_name": "Alberto7131",
+  "orcid": "",
+  "affiliation": "",
+  "credit_roles": [
+    "Investigation",
+    "Data curation"
+  ],
+  "kind": "initial",
+  "verdict": "INCONCLUSIVE",
+  "metrics": {
+    "strict_hits": 4,
+    "broad_hits": 4,
+    "engine": "openalex"
+  },
+  "tool_versions": {
+    "conjecture_lab": "0.5.0"
+  },
+  "parameters": {
+    "strict_query": "Solirubrobacterales glutamate codon amino",
+    "broad_query": "Solirubrobacterales OR glutamate OR codon",
+    "engine": "openalex",
+    "representative_works": [
+      {
+        "id": "W7253038485",
+        "year": "2026",
+        "title": "Direct Genomic, Catalytic-Site, Wobble-U34, Walker-A P-Loop, and Public Metaproteomics Audit of Coupled GAA and AAA Codon Usage in Solirubrobacterales (Follow-Up to Conjectures genome-gazing/4 and genome-gazing/127)",
+        "journal": "Zenodo (CERN European Organization for Nuclear Research)",
+        "doi": "10.5281/zenodo.25409140",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "W7252918684",
+        "year": "2026",
+        "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+        "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "doi": "10.64898/2026.12.17.774882",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "W4405876624",
+        "year": "2024",
+        "title": "Aniline Dioxygenase in Rhodococcus ruber R1: Insights into Skatole Degradation",
+        "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "doi": "10.1101/2024.12.29.630347",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "W2275248317",
+        "year": "2014",
+        "title": "Bacterial Degradation of Isoprene in the Terrestrial Environment",
+        "journal": "UEA Digital Repository (University of East Anglia)",
+        "source": "OpenAlex"
+      }
+    ]
+  },
+  "hardware_used": "",
+  "artifacts": [],
+  "notes": "Auto-run gate G1 (verdict=INCONCLUSIVE, status=WARN) via openalex. Queries: strict_query=\"Solirubrobacterales glutamate codon amino\" (strict_hits=4), broad_query=\"Solirubrobacterales OR glutamate OR codon\" (broad_hits=4). Manual relevance screening recommended before finalizing submission. Representative hits: W7253038485 (2026) \"Direct Genomic, Catalytic-Site, Wobble-U34, Walker-A P-Loop, and Public Metaproteomics Audit of Coupled GAA and AAA Codon Usage in Solirubrobacterales (Follow-Up to Conjectures genome-gazing/4 and genome-gazing/127)\" (Zenodo (CERN European Organization for Nuclear Research), doi:10.5281/zenodo.25409140); W7252918684 (2026) \"Scaling agentic discovery reveals anomalous biological phenomena\" (bioRxiv (Cold Spring Harbor Laboratory), doi:10.64898/2026.12.17.774882); W4405876624 (2024) \"Aniline Dioxygenase in Rhodococcus ruber R1: Insights into Skatole Degradation\" (bioRxiv (Cold Spring Harbor Laboratory), doi:10.1101/2024.12.29.630347); W2275248317 (2014) \"Bacterial Degradation of Isoprene in the Terrestrial Environment\" (UEA Digital Repository (University of East Anglia)).",
+  "disputes_contributor": "",
+  "dispute_accepted": false,
+  "license": "CC-BY-4.0",
+  "created_at": "2026-12-31T08:38:15+00:00"
+}
