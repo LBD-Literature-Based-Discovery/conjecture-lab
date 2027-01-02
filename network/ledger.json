@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:55:02+00:00",
+  "updated_at": "2027-01-02T10:29:58+00:00",
   "repo": "LBD-Literature-Based-Discovery/conjecture-lab",
   "consortium": "The LBD Conjecture-Lab Consortium",
   "stats": {
     "total_tasks": 1620,
     "open": 1592,
-    "submitted": 26,
-    "verified": 2,
+    "submitted": 25,
+    "verified": 3,
     "disputed": 0,
-    "total_receipts": 30,
-    "total_contributors": 6,
+    "total_receipts": 31,
+    "total_contributors": 7,
     "coauthors_count": 6,
-    "completion_pct": 0.12,
+    "completion_pct": 0.19,
     "by_type": {
       "T1_lit_audit": {
         "total": 270,
-        "verified": 0,
-        "submitted": 11,
+        "verified": 1,
+        "submitted": 10,
         "disputed": 0
       },
       "T2_sra_contam": {
@@ -241,12 +241,12 @@
       "display_name": "Alberto7131",
       "orcid": "",
       "affiliation": "",
-      "points": 55.0,
+      "points": 54.0,
       "tier": "Tier 2 · Co-Author",
       "tier_rank": 2,
       "tasks_total": 11,
-      "initial_count": 11,
-      "replication_count": 0,
+      "initial_count": 10,
+      "replication_count": 1,
       "dispute_won_count": 0,
       "full_conjectures_completed": 0,
       "credit_roles": [
@@ -282,6 +282,28 @@
       ],
       "sections": [],
       "conjecture_count": 0
+    },
+    {
+      "handle": "shaheerKhanTai",
+      "display_name": "shaheerKhanTai",
+      "orcid": "",
+      "affiliation": "",
+      "points": 5.0,
+      "tier": "Tier 1 · Contributor",
+      "tier_rank": 1,
+      "tasks_total": 1,
+      "initial_count": 1,
+      "replication_count": 0,
+      "dispute_won_count": 0,
+      "full_conjectures_completed": 0,
+      "credit_roles": [
+        "Data curation",
+        "Investigation"
+      ],
+      "sections": [
+        "genetic-codes"
+      ],
+      "conjecture_count": 1
     }
   ],
   "open_disputes": [],
@@ -290,9 +312,9 @@
       "created_at": "2026-12-31T08:38:15+00:00",
       "task_id": "conj_4__T1_lit_audit",
       "contributor": "Alberto7131",
-      "award_kind": "initial",
+      "award_kind": "replication",
       "verdict": "INCONCLUSIVE",
-      "points": 5.0
+      "points": 4.0
     },
     {
       "created_at": "2026-12-30T03:52:15+00:00",
@@ -476,6 +498,14 @@
       "contributor": "Alberto7131",
       "award_kind": "initial",
       "verdict": "REFUTE",
+      "points": 5.0
+    },
+    {
+      "created_at": "2026-12-20T05:18:58+00:00",
+      "task_id": "conj_4__T1_lit_audit",
+      "contributor": "shaheerKhanTai",
+      "award_kind": "initial",
+      "verdict": "INCONCLUSIVE",
       "points": 5.0
     },
     {
